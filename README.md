@@ -1,14 +1,22 @@
 # Noncomputable sum capacity of a deterministic Z-interference channel
 
-Mack Grenfell · 31 December 2026 · Preprint
+Mack Grenfell · 1 January 2027 · Preprint
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Version 1.0.0](https://github.com/macklpgr/two-user-capacity/releases/tag/v1.0.0)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [v1.0.1](https://github.com/macklpgr/two-user-capacity/releases/tag/v1.0.1)
 
-The sum capacities of finite deterministic memoryless Z-interference channels realize exactly the computably enumerable Turing degrees, both for zero error and for vanishing average error. Only the second receiver sees interference. For each degree our construction gives a single channel on which the same sum is optimal for zero error, vanishing maximal error and vanishing average error. It is approached by zero-error codes in which the first sender uses its entire output alphabet at every position, with each message delivered verbatim. In particular the best second rate at this full first rate can have the degree of the halting problem. The proof recovers permutations from arbitrary block codes with the expected number of errors bounded linearly by an entropy loss.
+The sum capacities of finite deterministic memoryless Z-interference channels realize exactly the computably enumerable Turing degrees, both for zero error and for vanishing average error. Only the second receiver sees interference. For each degree our construction gives a single channel on which the same sum is optimal for zero error, vanishing maximal error and vanishing average error. Zero-error codes approach this sum while delivering every first output word verbatim as a message. The first encoder also chooses hidden symbols that affect receiver two. Both codes can be designed together. In particular the best second rate at this full first rate can have the degree of the halting problem. The converse uses five field mixtures to recover fixed permutations with expected mismatch count linear in the entropy loss.
+
+## Changes since [v1.0.0](https://github.com/macklpgr/two-user-capacity/releases/tag/v1.0.0)
+
+Distinguishes the degree classification for zero and average error from the simultaneous realization for maximal error. Clarifies the unmatched coordinates in the masking argument and the repetition parameter in the external reduction.
 
 ## Scope and verification
 
-The construction is existential. The first encoder may use hidden input choices designed jointly with the second code. An [earlier two-sided example](https://github.com/devinokeefe/information-theory/tree/1849ec7508a989718b519b86c4e921453d98048c/papers/interference-channel) already has halting degree. Here the first output depends only on its own input. Theorem 1 gives the full-rate corner and Proposition 12 gives the degree spectrum for zero error and vanishing average error. Run `python3 check/checks.py` for finite tests of the mixture identities, graph ranks, erasure masks, cyclic alphabets and repeated-question parity rows. Run `cd lean && lean FiniteSteps.lean` with Lean 4.37.1 for the parity calculation in Lemma 11, the slot commutator in Section 6.1 and the finite digit estimates in Section 8.3. The entropy argument, game reductions, coding theorem and limit arguments are written proofs.
+The construction is existential. An [earlier two-sided example](https://github.com/devinokeefe/information-theory/tree/1849ec7508a989718b519b86c4e921453d98048c/papers/interference-channel) already has halting degree. Here the first output depends only on its own input. Theorem 1 gives the full-rate corner under all three criteria. Proposition 12 classifies degrees for zero error and vanishing average error.
+
+The appendix gives an alternative proof of Lemma 11. [Fu et al.](https://arxiv.org/pdf/2612.47621v1#page=49) prove that a single sufficiently large repetition count works for every input. This gives a computable reduction without an explicit repetition threshold. The main proof uses the tailored-game and subgroup-test theorems.
+
+Run `python3 check/checks.py` for finite tests of the mixture identities, graph ranks, erasure masks, cyclic alphabets and repeated-question parity rows. Run `cd lean && lean FiniteSteps.lean` with Lean 4.37.1 for the parity calculation in Lemma 11, the slot commutator in Section 6.1 and the finite digit estimates in Section 8.3. The entropy argument, game reductions, coding theorem and limit arguments are written proofs.
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
 

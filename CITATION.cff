@@ -6,7 +6,7 @@ authors:
   - family-names: Grenfell
     given-names: Mack
     orcid: https://orcid.org/0009-0009-6690-5121
-version: 1.0.0
-date-released: 2026-12-31
+version: 1.0.1
+date-released: 2027-01-01
 license: MIT
 url: https://github.com/macklpgr/two-user-capacity

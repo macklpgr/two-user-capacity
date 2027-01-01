@@ -49,20 +49,20 @@
 {\fontsize{23}{27}\selectfont\bfseries Noncomputable sum capacity of a\\
 deterministic Z-interference channel\par}
 \vspace{9pt}
-{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+{\color{slate}Mack Grenfell\hfill v1.0.1 \enspace 1 January 2027\par}
 \vspace{13pt}
 \small\textbf{Abstract.}
-The sum capacities of finite deterministic memoryless Z-interference
-channels realize exactly the computably enumerable Turing degrees.
-Only the second receiver sees interference. For each degree our
-construction gives a single channel on which the same sum
-is optimal for zero error, vanishing maximal error and vanishing average
-error. It is approached by zero-error codes in which the first sender
-uses its entire output alphabet at every position, with each message
-delivered verbatim. In particular the best second rate at this full
-first rate can have the degree of the halting problem. The proof recovers
-permutations from arbitrary block codes with the expected number of
-errors bounded linearly by an entropy loss.\par
+For zero error and for vanishing average error, the sum capacities of
+finite deterministic memoryless Z-interference channels realize exactly
+the computably enumerable Turing degrees. Only the second receiver sees
+interference. For each degree a single channel has the same optimal sum
+under both criteria and under vanishing maximal error. Zero-error codes
+approach this sum with every first output word available as a message,
+delivered verbatim. The first encoder also chooses hidden input symbols
+that affect the second receiver. The best second rate at full first rate
+can have the degree of the halting problem. The converse recovers fixed
+permutations from five field mixtures with expected mismatch count
+linear in the entropy loss.\par
 \endgroup
 
 \section{One channel and one real number}
@@ -147,12 +147,15 @@ for computable constants $Q$ and $\lambda>0$. Its first receiver can
 operate at full rate as in Theorem~\ref{thm:main}.
 \end{theorem}
 
-We prove Theorem~\ref{thm:transfer} first. In the code attaining the
-bound, a permutation makes one observed field vector a copy of the
-interference on another vector. A converse must recover this
-permutation even though a single encoder supplies \emph{all} the field
-vectors. Sections~\ref{sec:five}--\ref{sec:match} do this using conditional
-laws, the entropic inverse theorem of Gowers, Green, Manners and Tao
+We prove Theorem~\ref{thm:transfer} first. The uniform mask lemma
+of \cite[Lemma~3.1]{two} already recovers a fixed permutation with
+linear loss from subword entropies. In parallel repetition, Goel
+\cite[Lemma~3.1]{goel} couples draws to recover a permutation that may
+depend on the raw strings, assuming the selected subwords determine
+each other conditionally. Here one encoder supplies all four field arrays.
+Sections~\ref{sec:five}--\ref{sec:match} recover fixed permutations from
+their mixtures even when the intermediate linear maps are singular.
+We use conditional laws, the entropic inverse theorem of Gowers, Green, Manners and Tao
 \cite{ggmt}, and a rank estimate. Section~\ref{sec:loss} accounts for
 the remaining symbols of the deterministic channel.
 
@@ -547,9 +550,11 @@ $m+\rho_N(G_j)$. Since $H(S+G_jR)=H(Z^{(j)})$, equations \eqref{eq:five},
 
 The two entries of $G_3,G_4$ at any slot are exactly the pair of
 Lemma~\ref{lem:field}. Each $D_i$, $0\le i\le 2$, is therefore a fixed
-polynomial in these two diagonals, independent of $m$. Indeed extend
-each decoding function arbitrarily to $\F^2$ and interpolate using
-$1-(x-z)^{p-1}$ as the indicator of $x=z$. Subadditivity now gives
+polynomial in these two diagonals. Extend each decoding function by zero
+to $\F^2$ and interpolate using $1-(x-z)^{p-1}$ as the indicator of
+$x=z$. The polynomials depend only on $\A,p,\sigma$, so the number
+of applications of the product rule is independent of $m$ and of the
+five draws. Subadditivity gives
 $\E_\xi\rho_N(D_i)=O(\Delta)$. The same bound holds for each diagonal coefficient in the inverse
 change of variables
 \begin{align*}
@@ -581,7 +586,9 @@ The matrices $N_\xi$ may be singular. We first recover a matching on
 a largest nonsingular minor and then use the visible $Z_b$ to bound
 the unmatched part. The choices of minor and matching will depend on
 $\xi$ and the laws alone. In particular they will not depend on the
-fresh table realization.
+fresh table realization. To see why $K$ is needed, take $(X,V)$ uniform
+and $U=Y=0$. Then $J=0$ and $N=0$ intertwines every pair of diagonals,
+yet $Z_b=0$ and $K=\ell$.
 
 For every fixed function $\varphi:\A\to\F$ we have
 \begin{equation}\label{eq:phi}
@@ -724,8 +731,11 @@ Using $K$ from \eqref{eq:arrayloss} we conclude that
 Indeed the $k$ matched coordinates contribute at most $k\log p$
 bits. On the others it suffices to specify the restricted arrays
 and one catalogue symbol per slot. This last cost allows for
-information sent through the hidden part of the table. Since
-$p>|\A|$, comparison proves the second assertion.
+information sent through the hidden part of the table. Subtracting gives
+\[
+       \E_\xi(m-k)\log\frac{p}{|\A|}=O(\Delta).
+\]
+The coefficient is strictly positive by Lemma~\ref{lem:field}.
 \end{proof}
 
 \subsection{From the matching to the tests}
@@ -916,24 +926,20 @@ attains it in closure, also proving the full-rate assertion.
 
 \section{Finite actions and a sequence of tests}\label{sec:gap}
 
-We turn to Proposition~\ref{prop:tests}. The first ingredient tests
-one machine at a time. The second runs all those tests with the
-same finite list of local instructions.
+For Proposition~\ref{prop:tests} we first test one machine at a time.
 
 \begin{lemma}[Quantitative finite-action gap]\label{lem:gap}
 Given a Turing machine, one can compute a finite list of words in
 finitely many generators and a Boolean predicate on the bits
 $\ind\{wx=x\}$ for those words, together with an integer
-$\Lambda\ge1$. There is an absolute $c_1>0$ with the following
-properties.
+$\Lambda\ge1$. Actions are unrestricted, with actual inverses for inverse
+letters. For an absolute $c_1>0$ the following hold.
 \begin{itemize}
 \item If the machine halts, some action by permutations on a nonempty
 finite set passes the predicate at every point.
 \item If it does not halt, every action on a nonempty finite set
 fails on at least a fraction $c_1\,2^{-10\Lambda}$ of its points.
 \end{itemize}
-The action is unrestricted, with inverse letters acting by actual
-inverses.
 \end{lemma}
 
 \begin{proof}
@@ -1004,7 +1010,11 @@ If the conjunction fails on fraction $\alpha$, the subgroup test
 accepts with probability at least $1-\alpha$. By
 \cite[Theorem~7.3(2)]{bclv} the game then has a synchronous quantum
 strategy of value at least $1-C\Lambda^4 2^{6\Lambda}\alpha$ for a
-universal $C>0$. In the nonhalting case
+universal $C>0$. In \cite[Proposition~8.5]{bclv} the vertex marginal
+$\mu(x)$ on p.~42 is half the incident edge mass. On our loop-free
+graph the count on p.~44 for $X\in S_x$ thus gives at most
+$2\mu(x)\cdot3\cdot2^{2\Lambda}$ expected occurrences. The extra
+factor of two only changes $C$. In the nonhalting case
 \[
         \alpha\ge (2C\Lambda^4 2^{6\Lambda})^{-1}
              \ge (2C)^{-1}2^{-10\Lambda}.
@@ -1494,7 +1504,13 @@ Lemma~\ref{lem:gap}, using Fu, Yu, Zhang and Zhao
 one may take $\Lambda=1$. The resulting schedule and channel can
 differ from those above.
 
-The external theorem produces a finite system of sign equations,
+For the $0.9135$ bound Fu et al.\ \cite[\S5.2 and p.~49]{fu} show that
+every sufficiently large fixed repetition count works for all inputs.
+They give no explicit threshold. Fixing one such integer in the program
+gives the computable reduction needed here. The parameter $\Lambda$
+in Lemma~\ref{lem:gap} is independent of this repetition count.
+
+The reduction produces a finite system of sign equations,
 each involving three distinct variables. On halting there are
 self-adjoint unitaries in a common nonzero finite dimension that
 commute within each equation and have the prescribed products.
@@ -1512,6 +1528,7 @@ $(-1)^b$ require $XYZ=J^b$ in all six orders. Each equality of words
 is a fixed-point predicate after multiplication by an inverse.
 Conjoin all tests.
 
+\newpage
 \subsection{Exact solutions}
 On halting set $J=-I$ in the operator solution. We explain why the
 resulting matrix identities can be preserved in a finite group.
@@ -1580,8 +1597,9 @@ $P_x$ as before. Thus every norm is at most $10\sqrt\rho$. The
 loss is at most $100\rho/\|S\|_2^2<0.0865$, contradicting the
 nonhalting bound. This proves the alternative gap.
 
+\newpage
 \begingroup\raggedright
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
 \bibitem{two}
 \href{https://github.com/devinokeefe/information-theory/tree/1849ec7508a989718b519b86c4e921453d98048c/papers/interference-channel}{\emph{A two-user interference channel with noncomputable capacity}}.
@@ -1606,6 +1624,12 @@ L.~Bowen, M.~Chapman and T.~Vidick.
 H.~Fu, N.~Yu, X.~Zhang and T.~Zhao.
 \emph{$\mathrm{LIN\text{-}MIP}^*=\mathrm{RE}$}.
 \href{https://arxiv.org/abs/2612.47621v1}{arXiv:2612.47621v1}.
+
+\bibitem{goel}
+D.~Goel. \emph{One coin-flip game hides the halting problem in its
+parallel repetition exponent}.
+\href{https://hexagonmath.org/pdf/2612.03670v1}{Hexagon preprint 2612.03670v1},
+17 December 2026.
 
 \bibitem{ggmt}
 W.~T.~Gowers, B.~Green, F.~Manners and T.~Tao.
