@@ -1,0 +1,1630 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{
+ pdftitle={Noncomputable sum capacity of a deterministic Z-interference channel},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Developed and written with OpenAI Codex under Mack Grenfell's direction. No human mathematical review or peer review.},
+ pdfkeywords={Z-interference channel, zero-error capacity, computability, finite actions, OpenAI Codex},
+ linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Sum capacity of a deterministic Z-interference channel}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -.6ex minus -.2ex}{1.4ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.4ex minus -.2ex}{.9ex plus .2ex}{\normalfont\normalsize\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{article}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{coal}#1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\X}{\mathcal X}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\capa}{C_{\Sigma}}
+\newcommand{\zero}{C_{\Sigma,0}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{im}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.0}\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Noncomputable sum capacity of a\\
+deterministic Z-interference channel\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{13pt}
+\small\textbf{Abstract.}
+The sum capacities of finite deterministic memoryless Z-interference
+channels realize exactly the computably enumerable Turing degrees.
+Only the second receiver sees interference. For each degree our
+construction gives a single channel on which the same sum
+is optimal for zero error, vanishing maximal error and vanishing average
+error. It is approached by zero-error codes in which the first sender
+uses its entire output alphabet at every position, with each message
+delivered verbatim. In particular the best second rate at this full
+first rate can have the degree of the halting problem. The proof recovers
+permutations from arbitrary block codes with the expected number of
+errors bounded linearly by an entropy loss.\par
+\endgroup
+
+\section{One channel and one real number}
+
+A deterministic Z-interference channel has outputs $O_1=f(a)$ and
+$O_2=g(a,b)$ for inputs $a,b$ in finite alphabets. At length $n$ the
+same pair of functions is applied separately in each coordinate. The
+senders encode independent uniform messages without feedback. Each
+receiver decodes its own message from its own output. Rates are in bits
+per use, and all logarithms are to base two. Write $\capa$ for the
+supremum of sums of achievable rates with vanishing average probability
+of any decoding error, and $\zero$ for its zero-error analogue. We
+take closures of achievable rate pairs.
+
+\begin{theorem}\label{thm:main}
+There is a fixed finite deterministic Z-interference channel for which
+\[
+       \zero=\capa,\qquad \deg_T(\capa)=\mathbf 0'.
+\]
+The same sum is obtained with vanishing maximal error. If
+$C_1=\log|\im f|$, the point $(C_1,\capa-C_1)$ belongs to the zero-error
+region. The first message can range over $(\im f)^n$ and be delivered
+unchanged. More generally, for each computably enumerable set $D$
+one can replace $\mathbf 0'$ above by $\deg_T D$, choosing a separate
+channel for each $D$.
+\end{theorem}
+
+An oracle for a real here supplies rational approximations to any
+requested accuracy. For the first channel, such approximations decide
+halting, and a halting oracle supplies them. The theorem asserts existence.
+The alphabet sizes can be very large.
+
+The preprint of 15 December 2026 \cite[Theorems~1.1 and 2.1,
+\S6.1]{two} already constructs a single deterministic interference
+channel of halting degree under all three criteria and a single local
+score of that degree on finite actions. Both of its outputs depend on
+both inputs. Here interference is one-sided, the full first rate is
+compatible with the optimal sum, and the degree can be prescribed.
+
+Even on deterministic Z-interference channels, no algorithm estimates
+the sum capacity to within one bit uniformly over channel tables
+\cite[\S5.5]{multi}, \cite[\S4.4]{peng}. We use overlapping tables
+of word images as in Peng \cite[\S2.3]{peng} and Xiao
+\cite[p.~5]{xiao}. To determine the degree for a \emph{single}
+channel, our converse must lose no fixed positive amount per use.
+
+\medskip
+\noindent{\footnotesize\color{slate}\textit{Provenance.}
+Developed and written with OpenAI Codex under Mack Grenfell's direction.
+There has been no human mathematical review or peer review.\par}
+
+\subsection{How the two reductions fit together}
+We first specify the finite object to be encoded. Fix $d\ge1$ generators,
+a finite label alphabet with a distinguished reward bit, and a finite
+list of tests. An assignment on $[n]=\{1,\ldots,n\}$ consists of
+permutations $\pi_1,\ldots,\pi_d$ and a label at every point. Words
+use generators and their inverses. Products act from right to left,
+so $(wg)i=w(\pi_g i)$. A test at $i$ may read the labels at finitely
+many $wi$. It may require a Boolean condition on those labels or, when
+such a condition holds, require $ui=vi$. Let $L\ge1$ bound the reduced
+word lengths. A point fails if any test there fails.
+
+\begin{proposition}[Finite tests]\label{prop:tests}
+For every computably enumerable set $D$ there are fixed tests of this
+form, a constant $c<\infty$ and $r\in[0,1]$ of degree $\deg_T D$ such
+that every finite assignment satisfies
+\begin{equation}\label{eq:local}
+    \#\{\text{rewarded points}\}\le nr+c\,\#\{\text{failed points}\}.
+\end{equation}
+Along a sequence of finite assignments the failure fraction tends to
+zero and the reward fraction tends to $r$.
+\end{proposition}
+
+\begin{theorem}[From tests to a channel]\label{thm:transfer}
+Given any fixed tests satisfying \eqref{eq:local} with the stated
+approximating assignments, there is a finite deterministic Z-interference
+channel with
+\begin{equation}\label{eq:value}
+      \zero=\capa=Q+\lambda r
+\end{equation}
+for computable constants $Q$ and $\lambda>0$. Its first receiver can
+operate at full rate as in Theorem~\ref{thm:main}.
+\end{theorem}
+
+We prove Theorem~\ref{thm:transfer} first. In the code attaining the
+bound, a permutation makes one observed field vector a copy of the
+interference on another vector. A converse must recover this
+permutation even though a single encoder supplies \emph{all} the field
+vectors. Sections~\ref{sec:five}--\ref{sec:match} do this using conditional
+laws, the entropic inverse theorem of Gowers, Green, Manners and Tao
+\cite{ggmt}, and a rank estimate. Section~\ref{sec:loss} accounts for
+the remaining symbols of the deterministic channel.
+
+Sections~\ref{sec:gap}--\ref{sec:count} prove Proposition~\ref{prop:tests}.
+The finite-action gap comes from the subgroup tests of Bowen, Chapman,
+Lubotzky and Vidick \cite{bclv} and the tailored games of Bowen,
+Chapman and Vidick \cite{bcv}. We give a second route to that gap in
+Appendix~\ref{app:gap}. The proof of the proposition charges erroneous
+rewards to local failures by delaying the reward for each computation.
+The program issuing the tests needs no numerical bound on the constants
+in \eqref{eq:local} or in the channel converse.
+
+\section{The channel}\label{sec:channel}
+Fix the tests in Theorem~\ref{thm:transfer}. All constants implicit
+in $O(\cdot)$ in the channel proof may depend on these tests and the
+field chosen below. They are independent of the block length, the
+input laws and the integer $M$ used for the reward.
+
+\subsection{Tables and their two readings}
+We use a shifted table comparison
+\cite[\S2.3]{peng}, \cite[p.~5]{xiao}.
+A table $\tau_i$ at time $i$ has an entry for each reduced word of
+length at most $L+1$. An entry consists of a label and two lists of $d$
+tags from an alphabet of eight letters, identified with three-bit
+strings. Write $t^+_{g,i},t^-_{g,i}$ for the two tags of index $g$ at
+the empty word. Let $t$ be the vector of all these centre tags in a
+block. There are $m=dn$ slots $(g,i)$ and $2m$ centre tags.
+
+At each slot form two symbols of a common finite alphabet $\A$,
+\begin{equation}\label{eq:cat}
+ a_{g,i}=\big(g,(\tau_i(w))_{|w|\le L}\big),\qquad
+ b_{g,i}=\big(g,(\tau_i(wg))_{|w|\le L}\big).
+\end{equation}
+In the second expression reduce the word after appending $g$. The
+first symbol reveals $t^+_{g,i}$ at the empty index. The second reveals
+$t^-_{g,i}$ at index $g^{-1}$. These are two fixed reading functions
+on $\A$, each defined on the entire alphabet.
+
+A time is \emph{bad} if the label supplied there by sender one
+disagrees with the centre label of sender two's table, or if the table
+fails a local test. Call the other times good. In testing a table use the recorded labels and
+replace each required equality of points by equality of their two
+lists of tags. The centre label determines the reward bit even at bad times.
+
+\subsection{A choice of field}
+We use scalars for the symbols in \eqref{eq:cat}. The reason for
+requiring five distinct values will appear in Section~\ref{sec:five}.
+
+\begin{lemma}\label{lem:field}
+There are a prime $p>|\A|$ and an injection $\sigma:\A\to\F^\times$
+with the following property. For any ordered five distinct values
+$z_0,\ldots,z_4$ in the image, the pair
+\[
+ \left(\frac{(z_2-z_1)(z_j-z_0)}
+              {(z_2-z_0)(z_j-z_1)}\right)_{j=3,4}
+\]
+determines the entire ordered five-tuple.
+\end{lemma}
+\begin{proof}
+Give each letter its own indeterminate over the rationals. Each
+component depends nontrivially on exactly its four variables, as is
+seen by varying one with the other three fixed. Equality of both
+rational functions for two tuples thus identifies the common set of
+three variables and the fourth and fifth individually. As a function
+of $z_3$, the first component takes $z_0,z_1,z_2$ to $0,\infty,1$,
+respectively. This determines their order.
+
+For each pair of different tuples take the numerator of one nonzero
+component difference after clearing denominators. Multiply all these
+nonzero polynomials, the indeterminates and their pairwise differences.
+The product has a nonzero integer evaluation, by induction on the
+number of variables. Reduce that evaluation modulo a sufficiently
+large prime avoiding its prime divisors. This also gives a finite
+search for the desired scalars.
+\end{proof}
+
+\subsection{Inputs and outputs}
+Fix $M\ge2$, let $G=\Z/(M(M+1))\Z$, and set $b_0=16$. We describe the
+product channel at length $n$ to make the array notation explicit.
+At any one use the inputs are unrestricted tuples of the following
+symbols.
+\begin{itemize}
+\item Sender one has a label and four field vectors
+$X,U,V,Y\in\F^d$. It also supplies the tuple $W_i=(h_i,w_{i,1},\ldots,w_{i,b_0})\in\{0,1\}\times G^{b_0}$.
+\item Sender two supplies the table, a selector $s_i\in[b_0]$, and
+payloads $P_i\in\F^d$, $P_{h,i}\in\Z/3\Z$, $P_{w,i}\in G$.
+\end{itemize}
+Write $T$ for the entire second input block. We use the same letters
+for the vectors concatenated over the block, and $s,W$ for the words
+of selectors and supplementary symbols. Put
+\[
+ D_a=\diag(\sigma(a_{g,i})),\quad D_b=\diag(\sigma(b_{g,i})),\quad
+ D(T)=\diag(D_a,D_b).
+\]
+With $A=(X,U)$, $B=(V,Y)$ define
+\begin{equation}\label{eq:mixture}
+ Z=(Z_a,Z_b)=A+D(T)B=(X+D_aV,\ U+D_bY).
+\end{equation}
+The additional interference $C=(C_h,C_w)$ is given by
+\[
+ C_{h,i}=\begin{cases}2&\text{at a good time},\\ h_i&\text{at a bad time},\end{cases}
+ \qquad
+ C_{w,i}=\begin{cases}(M+1)w_{i,s_i}&\text{at a reward},\\
+                       M w_{i,s_i}&\text{otherwise}.\end{cases}
+\]
+The two outputs are
+\begin{equation}\label{eq:outputs}
+ O_1=(X,V,W),\qquad
+ O_2=(t,s,Z_b,\ P+Z_a,\ P_h+C_h,\ P_w+C_w).
+\end{equation}
+Every operation acts within one use. A word in \eqref{eq:cat} is an
+index into a single input symbol. No permutation is supplied to the
+channel. In particular \eqref{eq:outputs} defines one deterministic
+memoryless rule.
+
+Set
+\begin{align}
+ C_1&=2d\log p+1+b_0\log|G|,\qquad \lambda=\log((M+1)/M),\nonumber\\
+ Q&=C_1+d\log p+2d\log8+\log b_0+\log3+\log M .
+ \label{eq:Q}
+\end{align}
+The choice of $M$ will be made once in Section~\ref{sec:loss}.
+
+\subsection{A zero-error code}
+Given a finite assignment, let $(\Pi x)_{g,i}=x_{g,\pi_g i}$.
+Use the assigned labels at sender one. Send all $X,V,W$ freely, setting
+$U=\Pi X$ and $Y=\Pi V$. Sender two may choose every centre tag and
+selector freely. Fill $\tau_i(w)$ with the label and tags at $wi$.
+Then $b_{g,i}=a_{g,\pi_g i}$, so $\Pi D_a=D_b\Pi$. In particular
+$Z_b=\Pi Z_a$. The second decoder knows $\Pi$ from the code and
+recovers $P$ by subtraction.
+
+At every point passing the original tests, the added ternary value is
+two for every tag word. Send all ternary symbols on those points and
+a fixed one on the others. The cyclic interference lies in the subgroup
+of order $M$ at a reward and of order $M+1$ otherwise. Use one
+representative of each coset as payload. The receiver knows the reward
+locations, so this sends $M+1$ or $M$ symbols respectively without
+error, for every $W$ and $s$.
+
+With $u$ failures and $v$ rewards the log product of message sizes is
+$nQ+\lambda v-u\log3$. This proves the lower bound in \eqref{eq:value}
+in closure. Repeating any such code and using an arbitrary short
+remainder for the first message alone gives the same limiting rates
+at all sufficiently large lengths, with every first output word
+still available.
+
+\section{Recovering structure from five mixtures}\label{sec:five}
+
+We now work with \emph{any} independent input blocks of the two
+senders. There are no independence assumptions within a block. Let
+$E,F$ be the expected numbers of bad and rewarded times. Put
+$\ell=m\log p$ and define the losses
+\begin{align}
+ D_t&=2m\log8-H(t),\qquad K=\ell-H(Z_b\mid t),\nonumber\\
+ J&=\ell-H(X,V)+H(Z\mid T),\qquad \Delta=D_t+J+K+E.
+ \label{eq:arrayloss}
+\end{align}
+They are nonnegative. Indeed, for fixed $T=u$, the first half of
+\eqref{eq:mixture} is a linear map of $(X,V)$ with fibres of size $p^m$.
+The law of the first input is unchanged on fixing $u$.
+
+\begin{proposition}[Array estimate]\label{prop:arrays}
+Under \eqref{eq:local} every such pair of input laws satisfies
+\begin{equation}\label{eq:goal}
+                 F\le nr+O(\Delta).
+\end{equation}
+The estimate uses no restriction on the extra coordinates of either
+sender.
+\end{proposition}
+
+The proof occupies this section and Section~\ref{sec:match}. We start
+by selecting five fixed diagonal matrices. Their observations of the
+same first input can be highly dependent.
+
+\subsection{A coupling using the visible tags}
+\begin{lemma}\label{lem:couple}
+There is a coupling of five copies $u_0,\ldots,u_4$ of $T$ for which
+the expected number of the $2m$ slots with a repeated diagonal value
+among the $D(u_j)$ is $O(D_t)$.
+\end{lemma}
+\begin{proof}
+Expose the $2m$ centre letters in a fixed order, using at each step
+the five conditional distributions given the respective pasts.
+When all their atoms are at most $1/5$, the five rows form a
+$5\times8$ matrix with row sums one and column sums at most one.
+Add three rows by sharing each column deficit equally. This doubly
+stochastic matrix is a convex combination of permutation matrices.
+Indeed the positive entries support a perfect matching since any
+set of rows has at least as many neighbours, by the row and column
+sums. Subtract the smallest weight along a perfect matching and
+renormalize the remainder, iterating until it vanishes. Sampling
+this decomposition couples the five letters to be distinct.
+
+At any other step couple arbitrarily. A law with largest atom at least
+$1/5$ has entropy bounded strictly below $\log8$ by compactness and
+uniqueness of the uniform maximizer. The chain rule, summed over the
+five marginals, bounds the expected number of these steps by $O(D_t)$.
+Complete each input using its law given its own centre tags. Distinct
+letters force distinct scalars at the corresponding slot by the two
+readings following \eqref{eq:cat}.
+\end{proof}
+
+For $u$ fixed, put $h(u)=H(A+D(u)B)$, using the first sender's law.
+At a first-half slot the two mixtures from the first two draws of
+Lemma~\ref{lem:couple} give two linear equations for the entries
+of $(X,V)$. Their determinant is the difference of the scalars.
+At a repeated slot one extra field symbol suffices. Here we fix the draws, bound the
+entropy and then average. Thus
+\[
+ H(X,V)\le 2\E h(T)+O(D_t),\qquad
+ 2\ell-H(X,V)\le 2J+O(D_t).
+\]
+Fix a realization of the five draws for which the number of repeated
+slots plus the sum of the five nonnegative quantities
+$\ell-H(X,V)+h(u_j)$ is at most its expectation. At each repeated
+slot change the five values to any five distinct alphabet values.
+Only $O(\Delta)$ slots change. Two observations equal outside $a$
+slots differ in entropy by at most $a\log p$. We obtain fixed
+diagonals $D_0,\ldots,D_4$ with all pairwise differences invertible,
+and, writing $Z^{(j)}=A+D_j B$,
+\begin{equation}\label{eq:five}
+ H(Z^{(j)})=\ell+O(\Delta),\qquad H(X,V)\ge2\ell-O(\Delta).
+\end{equation}
+These diagonals need no longer be generated by valid tables.
+
+\subsection{Conditional linear graphs}
+Write $v=(v^+,v^-)$ for the two $m$-coordinate blocks of a vector
+in $\F^{2m}$. Use the analogous superscripts for diagonal matrices.
+Define two rescaled observations
+\[
+ S=(D_2-D_1)(D_0-D_1)^{-1}Z^{(0)},\qquad
+ R=(D_2-D_0)(D_1-D_0)^{-1}Z^{(1)}.
+\]
+Then $S+R=Z^{(2)}$. Any two of $S,R,S+R$ determine
+$\X=(A,B)$, and $(S^+,R^+)$ is an invertible linear image of $(X,V)$.
+Consequently each of the three entropies is $\ell+O(\Delta)$ and all
+three pairwise mutual informations are $O(\Delta)$.
+
+\begin{lemma}\label{lem:graphs}
+One can extend the first sender's probability space by a finite random
+variable $\xi$, independently of the second sender, with
+$I(\xi;\X)=O(\Delta)$. There are $m\times m$ matrices $N_\xi$ over
+$\F$ such that
+\begin{align}
+ H(S^+,R^+\mid\xi)&\ge 2\ell-O(\Delta),\label{eq:pluses}\\
+ H(S^- -N_\xi S^+,R^- -N_\xi R^+\mid\xi)&=O(\Delta).
+ \label{eq:graphs}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For laws $P,Q$ on an abelian group use the entropic Ruzsa distance
+\[
+ d(P,Q)=H(P'-Q')-\tfrac12 H(P')-\tfrac12 H(Q'),
+\]
+where $P',Q'$ are independent with the indicated laws. We include
+the conditional estimate from \cite[Proposition~A.1(i),(iii) and
+(5.20)]{ggmt} to distinguish the two uses of independence below.
+For any jointly distributed $L_1,L_2,L_3$ with sum zero,
+\begin{equation}\label{eq:bsg}
+ \E_z d(\mathcal L(L_1\mid L_3=z),\mathcal L(L_2\mid L_3=z))
+       \le \sum_{a<b} I(L_a;L_b).
+\end{equation}
+To see this, set $Z_*=L_1+L_2$ and draw two conditionally
+independent copies $(A_i,B_i)$ of $(L_1,L_2)$ given $Z_*$.
+Then $A_1-B_2=A_2-B_1$ is a function of each of the pairs
+$(A_1,B_2)$ and $(A_2,B_1)$. Its entropy is at most their mutual
+information. The four variables together have entropy
+$2H(L_1,L_2)-H(Z_*)$, since they determine the sum. Thus
+\[
+ H(A_1-B_2\mid Z_*)\le 2H(L_1)+2H(L_2)-2H(L_1,L_2)+H(Z_*).
+\]
+Subtract $H(L_1,L_2)-H(Z_*)$, which equals both
+$H(L_1\mid Z_*)$ and $H(L_2\mid Z_*)$. This gives \eqref{eq:bsg}
+since all three pairs of the $L_i$ have the same entropy.
+
+For independent $U',V',W'$, the pair $(U'-V',V'-W')$ determines
+$U'-W'$ and, given $U',W'$, still has entropy $H(V')$. Consequently
+$H(U'-W')+H(V')\le H(U'-V')+H(V'-W')$, proving the triangle
+inequality for $d$. Hence the mean self-distance of the first
+conditional law in \eqref{eq:bsg} is at most twice its right side.
+
+The entropic inverse theorem \cite[Theorem~1.3]{ggmt} in a group
+of exponent $p$ gives, for any law $P$, a subgroup $H_0$
+with $d(P,U_{H_0})\le C_p d(P,P)$, where $U_{H_0}$ is uniform on
+$H_0$. The constant is independent of the dimension. In the prime
+field here every additive subgroup is a linear subspace.
+
+Use \eqref{eq:bsg} for $(S,-S-R,R)$ and apply the inverse theorem
+separately to $P_y=\mathcal L(S\mid R=y)$. Obtain subspaces $H_y$
+with $\E_y d(P_y,U_{H_y})=O(\Delta)$. For a vector $L$ of law $P$,
+\[
+ 2d(P,U_{H_0})=H(L\bmod H_0)
+      +\big(\log|H_0|+H(L\bmod H_0)-H(L)\big).
+\]
+Both terms are nonnegative by the coset size bound. In particular
+the mean quotient entropy is $O(\Delta)$ and
+$\E_y\dim H_y\log p=\ell+O(\Delta)$, since
+$H(S\mid R)=\ell+O(\Delta)$.
+
+Let $\mathrm{pr}$ project onto the first $m$ coordinates. We have
+$H(S^+\mid R)\ge H(S^+,R^+)-\ell-I(S;R)\ge\ell-O(\Delta)$ by
+\eqref{eq:five}. In each conditional law the entropy of $S^+$ is at most the
+quotient entropy plus $\dim(\mathrm{pr}\,H_y)\log p$. Thus both the
+mean codimension of $\mathrm{pr}\,H_y$ and the mean dimension of the
+projection kernel in $H_y$ are $O(\Delta)$. Choose a complement of
+this kernel in $H_y$ and extend its graph to the graph of a map
+$N_y^{S}:\F^m\to\F^m$. The image of $H_y$ under
+$v\mapsto v^- -N_y^S v^+$ has dimension at most the kernel dimension.
+Conditioning on the coset now gives
+\[
+       \E_y H(S^- -N_y^S S^+\mid R=y)=O(\Delta).
+\]
+Exchanging $S,R$ gives maps $N_x^R$ with the analogous estimate
+conditional on $S=x$.
+
+Given $(S,R)$, draw $y$ from $\mathcal L(R\mid S)$ and $x$ from
+$\mathcal L(S\mid R)$, independently of one another given $(S,R)$.
+Take $\xi=(y,x)$. By subadditivity and this conditional independence,
+\[
+ I(\xi;\X)=I(\xi;S,R)
+   \le I(y;S,R)+I(x;S,R)=2I(S;R).
+\]
+This proves \eqref{eq:pluses}. The pairs $(S,y)$ and $(x,R)$ both
+have law $\mathcal L(S,R)$. Further conditioning on the other
+draw shows that
+\[
+ H(S^- -N_y^S S^+,R^- -N_x^R R^+\mid\xi)=O(\Delta).
+\]
+In particular the two different conditional subspaces have been
+obtained without replacing the actual observations by independent
+ones.
+
+We record the linear estimate used to identify the maps. Conditional
+on $\xi$, let $V_0$ have $2m$ coordinates with
+$H(V_0\mid\xi)\ge2\ell-O(\Delta)$. For a linear map $L_\xi$ and
+a vector $e$ with $H(e\mid\xi)=O(\Delta)$,
+\begin{equation}\label{eq:rankentropy}
+ H(L_\xi V_0+e\mid\xi)\ge \E_\xi\rk(L_\xi)\log p-O(\Delta).
+\end{equation}
+Indeed a fibre has size $p^{2m-\rk(L_\xi)}$, and one can recover
+$L_\xi V_0$ from the sum and $e$. No independence of the error is
+required. The same proof for any number of output coordinates gives
+$H(L_\xi V_0\mid\xi)\le\E_\xi\rk(L_\xi)\log p$.
+
+Apply \eqref{eq:rankentropy} to $(S^+,R^+)$ and the map
+$(v,w)\mapsto(v+w,N_y^Sv+N_x^Rw)$. Its rank is
+$m+\rk(N_y^S-N_x^R)$. Since $H(S+R)\le\ell+O(\Delta)$, the mean
+rank of the difference is $O(\Delta)$. Set $N_\xi=N_y^S$ and replace
+$N_x^R$ by $N_\xi$ in the second error. This costs at most the mean
+rank of the difference times $\log p$, proving \eqref{eq:graphs}.
+\end{proof}
+
+\subsection{Which diagonals preserve the graph?}
+For a diagonal $D$ of size $2m$ and $N=N_\xi$ write
+\[
+       \rho_N(D)=\rk(ND^+-D^-N).
+\]
+The quantity is subadditive under sums and products. For products use
+\[
+ N(D_1D_2)^+-(D_1D_2)^-N
+  =(ND_1^+-D_1^-N)D_2^++D_1^-(ND_2^+-D_2^-N).
+\]
+Also $\rho_N(D^{-1})=\rho_N(D)$ for invertible $D$, by multiplication
+on both sides by the block inverses. Scalars times the identity have
+zero cost.
+
+\begin{lemma}\label{lem:commute}
+For a fresh input $T$ independent of $(\X,\xi)$,
+\begin{equation}\label{eq:commute}
+             \E_{\xi,T}\rho_{N_\xi}(D(T))=O(\Delta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j=3,4$ write
+\[
+ Z^{(j)}=L_j S+R_j R,\qquad
+ L_j=(D_j-D_1)(D_2-D_1)^{-1},\quad
+ R_j=(D_j-D_0)(D_2-D_0)^{-1}.
+\]
+This follows by taking coefficients of $A,B$. Both diagonals are
+invertible. Set $G_j=L_j^{-1}R_j$. The vector $L_j^{-1}Z^{(j)}$
+equals $S+G_jR$. Up to an error of conditional entropy $O(\Delta)$
+by \eqref{eq:graphs}, this is the image of $(S^+,R^+)$ under
+\[
+       (v,w)\longmapsto(v+G_j^+w,\ Nv+G_j^-Nw).
+\]
+Subtracting $N$ times the first output from the second gives rank
+$m+\rho_N(G_j)$. Since $H(S+G_jR)=H(Z^{(j)})$, equations \eqref{eq:five},
+\eqref{eq:pluses} and \eqref{eq:rankentropy} give $\E_\xi\rho_N(G_j)=O(\Delta)$.
+
+The two entries of $G_3,G_4$ at any slot are exactly the pair of
+Lemma~\ref{lem:field}. Each $D_i$, $0\le i\le 2$, is therefore a fixed
+polynomial in these two diagonals, independent of $m$. Indeed extend
+each decoding function arbitrarily to $\F^2$ and interpolate using
+$1-(x-z)^{p-1}$ as the indicator of $x=z$. Subadditivity now gives
+$\E_\xi\rho_N(D_i)=O(\Delta)$. The same bound holds for each diagonal coefficient in the inverse
+change of variables
+\begin{align*}
+ B&=(D_2-D_1)^{-1}S+(D_2-D_0)^{-1}R,\\
+ A&=-D_1(D_2-D_1)^{-1}S-D_0(D_2-D_0)^{-1}R .
+\end{align*}
+For any such coefficient $D$,
+\[
+ (DS)^- -N(DS)^+= D^-(S^--NS^+)+(D^-N-ND^+)S^+ .
+\]
+The first term has conditional entropy $O(\Delta)$ by \eqref{eq:graphs}
+and the second by its mean rank. Applying the identity also to $R$ proves
+\begin{equation}\label{eq:UV}
+            H(U-NX,Y-NV\mid\xi)=O(\Delta).
+\end{equation}
+
+Finally, condition on $(\xi,T)$ and use the map
+$(v,w)\mapsto(v+D_aw,Nv+D_bNw)$ of rank $m+\rho_N(D(T))$.
+The entropy of $(X,V)$ under this conditioning averages at least
+$2\ell-O(\Delta)$ by independence and Lemma~\ref{lem:graphs}.
+The error in \eqref{eq:mixture} has conditional entropy $O(\Delta)$
+by \eqref{eq:UV}. Thus \eqref{eq:rankentropy} gives the claimed bound
+since $H(Z\mid \xi,T)\le H(Z\mid T)\le\ell+J$.
+\end{proof}
+
+\section{Recovering permutations}\label{sec:match}
+
+The matrices $N_\xi$ may be singular. We first recover a matching on
+a largest nonsingular minor and then use the visible $Z_b$ to bound
+the unmatched part. The choices of minor and matching will depend on
+$\xi$ and the laws alone. In particular they will not depend on the
+fresh table realization.
+
+For every fixed function $\varphi:\A\to\F$ we have
+\begin{equation}\label{eq:phi}
+ \E_{\xi,T}\rk\big(N\diag(\varphi(a))-\diag(\varphi(b))N\big)
+              =O(\Delta).
+\end{equation}
+Here $a,b$ denote the lists in \eqref{eq:cat}. This follows by
+interpolating $\varphi$ as a polynomial in $\sigma$ and using the
+product rule above. Every set of $k$ distinct bits of the visible tags
+has entropy at least $k-D_t$, by bounding the entropy of all remaining
+bits by their count. The same statement holds for any fixed $\xi$ and
+a set chosen using $\xi$, since $T$ is independent of $\xi$.
+
+\subsection{An invertible minor}
+\begin{lemma}\label{lem:monomial}
+Let $P$ be an invertible $k\times k$ matrix over a field. Let $u,v$
+be random bit vectors of length $k$, with arbitrary joint law and
+$H(u)\ge k-\eta$. There is a monomial matrix $P_0$ (one nonzero per
+row and column) with
+\[
+ \rk(P-P_0)\le 12\eta+
+       24\,\E\rk\big(P\diag(u)-\diag(v)P\big).
+\]
+\end{lemma}
+\begin{proof}
+Choose a maximum number $s$ of rows $R_0$ on which two disjoint sets
+of columns $L_0,L_1$ each form a basis. Empty sets are allowed.
+The block $(P^{-1})_{L_0,\overline{R_0}}$ has row rank $s$.
+Indeed a row combination vanishing on $\overline{R_0}$ would give a
+row supported on $R_0$ whose product with $P$ is supported on $L_0$.
+Restriction to $L_1$ forces that row, and hence the combination, to
+vanish.
+
+Condition on $u_{\overline{L_0}}$ and take two independent samples
+of the remaining bits. In the block $R_0,\overline{R_0}$ the difference
+of the resulting conjugates $P\diag(u)P^{-1}$ is
+\[
+ P_{R_0,L_0}\diag(u_{L_0}-u'_{L_0})(P^{-1})_{L_0,\overline{R_0}}.
+\]
+Its rank is their Hamming distance. Each block has rank bounded by
+the rank in the statement, since $\diag(v)$ is zero there. One may
+complete each sample with its conditional $v$. For a bit of conditional
+probability $a$ the disagreement chance is
+$2a(1-a)\ge 1/2-(1-h_2(a))$, where $h_2$ is binary entropy. Indeed
+$1-h_2(a)\ge 2(a-1/2)^2$ by the second derivative bound.
+As $H(u_{L_0}\mid u_{\overline{L_0}})\ge s-\eta$, conditional
+subadditivity gives
+\[
+           s/2-\eta\le 2\E\rk(P\diag(u)-\diag(v)P).
+\]
+
+It remains to approximate $P$ within rank $6s$. Eliminate the entries
+below the basis on $R_0,L_i$ by subtracting combinations of the pivot
+rows, separately for $i=0,1$. In each result restrict to rows outside
+$R_0$ and columns outside $L_0\cup L_1$. The two remaining matrices
+have $k-s$ rows and full column rank $k-2s$, since the full Schur
+complement for either basis is invertible. In a row nonzero in both,
+the two supports must be the same singleton. Otherwise we could
+choose distinct nonzero columns, one for each elimination, and append
+this row and the respective columns to the two bases, contradicting
+maximality.
+
+Each remaining matrix has at most $s$ zero rows. Discarding from
+the first matrix all rows zero in the second leaves rank at least
+$k-3s$. Thus there are at least $k-3s$ distinct columns
+supporting singleton rows common to the two eliminations. Keep one
+such row per column. Match them using the entries from the first
+elimination, and extend to a monomial matrix arbitrarily. The first
+elimination subtracts a matrix of rank at most $s$. The difference from the
+monomial matrix after elimination is supported on the $2s$ deleted
+columns and at most $3s$ unmatched rows. This proves the estimate,
+including $k=0$.
+\end{proof}
+
+For each $\xi$ take row and column sets $I,J_0$ of a nonsingular
+minor $P=N_{I,J_0}$ of size $k=\rk N$. Apply \eqref{eq:phi} with
+$\varphi$ the first bit of the positive tag of index $g$ at the empty
+index of a catalogue symbol. Its source bits on $J_0$ have deficit at
+most $D_t$. Restrict the difference to the minor and use
+Lemma~\ref{lem:monomial}. We obtain $P_0$ with
+$\E_\xi\rk(P-P_0)=O(\Delta)$. In \eqref{eq:commute} restricted to
+the minor we may thus substitute $P_0$ at twice this rank cost. Since
+$\sigma$ is injective, the new rank counts precisely the disagreements
+for the matching $\pi:I\to J_0$ defined by the nonzeros of $P_0$.
+Thus
+\begin{equation}\label{eq:match}
+      \E_{\xi,T}\#\{i\in I:b_i\ne a_{\pi(i)}\}=O(\Delta),
+\end{equation}
+where $i$ here indexes a slot. This compares whole catalogue symbols.
+
+\subsection{Rows outside the minor}
+\begin{lemma}\label{lem:rows}
+The mean rank of $N_{\bar I,*}$ is $O(\Delta)$, and
+$\E_\xi(m-k)=O(\Delta)$.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:phi} with the function reading the first bit of the
+negative tag of index $g$ at word $g^{-1}$. On $b_i$ this reads a
+visible centre bit. Restrict to rows $\bar I$ and columns $J_0$.
+By \eqref{eq:match} we may replace each column bit at $j$ by the
+visible bit at $\pi^{-1}(j)$, at an expected cost $O(\Delta)$ in
+rank because each change affects only one column. The row and column
+bits are now \emph{disjoint} sets of visible bits.
+
+Take a nonsingular submatrix $P'$ of size $h=\rk N_{\bar I,J_0}$ in
+this rectangle, chosen before the bits. The $2h$ corresponding bits
+have deficit at most $D_t$. In the resulting difference
+$P'\diag(u)-\diag(v)P'$ consider the rows with $v_i=0$ and columns
+with $u_j=1$. There the entries are those of $P'$. For independent
+fair bits the expected rank of this submatrix is at least $h/4$.
+Indeed the chosen columns are independent, and conditional on them
+a row basis retains half its members in expectation.
+
+Couple the actual bits to independent fair ones successively. Given
+the actual past, use a fresh uniform number for both the conditional
+bit with probability $a$ and the fair bit, giving mismatch probability
+$|a-1/2|$. By the binary entropy bound above, Cauchy--Schwarz and
+the chain rule, the expected number of mismatches is at most
+$\sqrt{hD_t}$. Each change adds or removes at most one row or column.
+The conditional expected rank is therefore at least
+\[
+        h/4-\sqrt{hD_t}\ \ge\ h/8-2D_t .
+\]
+Averaging gives $\E_\xi h=O(\Delta)$. Since $J_0$ spans the entire
+column space of $N$, restriction to $\bar I$ preserves this spanning
+property. This proves the first assertion.
+
+For the second, \eqref{eq:UV} and the first assertion imply
+\[
+             H(U_{\bar I},Y_{\bar I}\mid\xi)=O(\Delta).
+\]
+All restrictions here are made in the conditional law for $\xi$.
+Independence of $T$ from $(\X,\xi)$ gives
+$I(\xi;Z_b\mid t)\le I(\xi;\X,T\mid t)=I(\xi;\X)$.
+Using $K$ from \eqref{eq:arrayloss} we conclude that
+\begin{align*}
+ \ell-O(\Delta)&\le H(Z_b\mid t,\xi)\\
+ &\le \E_\xi\big[k\log p+(m-k)\log|\A|\big]+O(\Delta).
+\end{align*}
+Indeed the $k$ matched coordinates contribute at most $k\log p$
+bits. On the others it suffices to specify the restricted arrays
+and one catalogue symbol per slot. This last cost allows for
+information sent through the hidden part of the table. Since
+$p>|\A|$, comparison proves the second assertion.
+\end{proof}
+
+\subsection{From the matching to the tests}
+\begin{proof}[Proof of Proposition~\ref{prop:arrays}]
+Discard matches across generators, which are always disagreements
+by \eqref{eq:cat}. Within each generator class complete the remaining
+partial bijection arbitrarily. Lemma~\ref{lem:rows} and \eqref{eq:match}
+bound the expected number of disagreements after completion by
+$O(\Delta)$. Average over $\xi$ to fix permutations $\pi_g$ of $[n]$
+with
+\[
+           \E_T\sum_{g,i}\ind\{b_{g,i}\ne a_{g,\pi_g i}\}=O(\Delta).
+\]
+These permutations are now constants for the entire product law.
+We do not condition either sender on the chosen auxiliary value.
+
+For $w=w'g$ the entry at $w$ in table $i$ is the entry at $w'$ in
+table $\pi_g i$ whenever that match holds. For $w=w'g^{-1}$ use the
+match from $\pi_g^{-1}i$ to $i$ at the index $w'g^{-1}$, whose
+product with $g$ reduces to $w'$. Thus any word of length at most
+$L$ reads the centre entry at $wi$ except at $O(\Delta)$ starting
+points in expectation. At each step the starting points are reindexed
+by a permutation, so the counts add. Replacing each centre label by
+the first sender's actual label costs at most $E$ further errors per
+word in expectation. Every failed Boolean test on true labels is
+therefore charged to a bad time or to one of these errors.
+
+Fix a conditional equality of word images $ui=vi$. At starting
+points with distinct endpoints use the first bit of the positive
+tag of generator one at the two endpoints. The resulting edges,
+with multiplicity, have maximum degree two since each word is a
+permutation. Greedy edge colouring splits them into at most three
+matchings. In each matching the sum of the two-bit entropy deficits
+is at most $D_t$ by subadditivity. Two bits disagreeing with
+probability below $1/4$ have entropy at most $1+h_2(1/4)<2$, by
+encoding one bit and their difference. Hence at all but $O(D_t)$
+of these starting points the disagreement probability is at least
+$1/4$.
+
+The event triggering the equality on the true labels is independent
+of the centre tags. Thus the expected number of triggered false
+equalities is bounded by $O(D_t)$ plus four times the expected
+number detected by these two bits. A detection requires a bad time
+or one of the propagation or label errors already counted. There
+are only finitely many tests. The expected number of failed points
+of the true assignment is $O(\Delta)$. Apply \eqref{eq:local} for
+each realization of the first labels and average. The two counts
+of rewards differ by at most $E$ in expectation. This proves
+\eqref{eq:goal}.
+\end{proof}
+
+\section{The cost of deterministic interference}\label{sec:loss}
+
+The additional symbols $W$ can carry the first message and can also
+be correlated with all four arrays and the first labels. The selector
+in \eqref{eq:outputs} limits how much of that correlation the cyclic
+interference can reveal. We quantify both effects here.
+
+\subsection{Accounting for the two receivers}
+For a deterministic block code with independent uniform messages
+$M_1,M_2$ let $\mathcal I=I(M_1;O_1)+I(M_2;O_2)$, in bits per
+block. Define
+\[
+ L_W=n(1+b_0\log|G|),\qquad L_c=n\log(M+1)-\lambda F.
+\]
+At fixed $T$, the map $W\mapsto C_w$ has equal fibres and the mean
+logarithm of its image size is $L_c$. Put
+\begin{align*}
+ D_*&=2m\log8+n\log b_0-H(t,s),&
+ K_*&=\ell-H(Z_b\mid t,s),\\
+ J_*&=\ell-H(X,V\mid W)+H(Z\mid W,T),&
+ S_*&=I(W;Z\mid C,T),\\
+ B_*&=L_W-L_c-H(W\mid C,T),&
+ \delta&=D_*+K_*+J_*+S_*+B_* .
+\end{align*}
+Here $J_*\ge0$ by the field fibre bound conditional on $W$. Also
+$B_*\ge E$, because $C_h$ identifies all bad times and fixes the
+bit $h_i$ on each. For each fixed $(C,T)$ this reduces the number
+of possible $W$ in the cyclic fibre by at least a factor two per bad
+time. This argument allows the set of bad times to depend on $W$.
+The other terms in $\delta$ are nonnegative as well.
+
+The second output has entropy at most
+$H(t,s)+H(Z_b\mid t,s)+\ell+n\log(3|G|)$. Given $M_2$, the table,
+selector and all payloads are known. The remaining output entropy
+is $H(Z,C\mid T)$, by independence of the senders. By the chain rule
+\begin{align*}
+ H(Z,C\mid T)
+ &=H(Z,C\mid W,T)+I(W;C\mid T)+I(W;Z\mid C,T)\\
+ &\ge H(Z\mid W,T)+H(W)-H(W\mid C,T)+S_* .
+\end{align*}
+Adding $H(W)+H(X,V\mid W)$ for receiver one cancels $H(W)$.
+Substitution, using $\log|G|-\log(M+1)=\log M$, yields
+\begin{equation}\label{eq:info}
+                \mathcal I\le nQ+\lambda F-\delta .
+\end{equation}
+
+\subsection{What the selector can reveal}
+Write $D_W=L_W-H(W)$ and $I_0=I(W;\X)$. For fixed $s$ let
+$W_s=(w_{i,s_i})_{i=1}^n$. If $(W,V_0)$ is independent of $T$, then
+\begin{equation}\label{eq:select}
+ \E_s\big[n\log|G|-H(W_s\mid V_0)\big]
+ \le \tfrac14\big(L_W-H(W\mid V_0)\big)+O(D_*\log|G|),
+\end{equation}
+where the entropy on the left is for each fixed selector word.
+Indeed $n\log b_0-H(s)\le D_*$. At most $O(D_*)$ times have a
+marginal selector atom exceeding $1/4$, by subadditivity and the
+fixed entropy gap from the uniform law on $16$ symbols.
+
+Order all the individual symbols of $W$, including the $h_i$.
+Assign to each symbol the difference between the log size of its
+alphabet and its entropy given $V_0$ and all preceding symbols.
+These nonnegative differences sum to $L_W-H(W\mid V_0)$. For a
+fixed subcollection its deficit is bounded by the sum of its
+differences, since fewer symbols are conditioned on in its own
+chain rule. Away from the exceptional times a symbol is selected
+with probability at most $1/4$. At each exceptional time just one
+symbol is selected and costs at most $\log|G|$. This proves
+\eqref{eq:select}.
+
+Let $B_w=L_W-L_c-H(W\mid C_w,T)\ge0$. We have
+\[
+ B_*=B_w+I(W;C_h\mid C_w,T),\qquad
+ B_w=D_W-\big(L_c-H(C_w\mid T)\big).
+\]
+For each fixed $T$ the entropy deficit of $C_w$ on its image is
+at most the deficit of $W_s$, by the equal fibre sizes of the map
+from $W_s$. With $V_0$ constant, \eqref{eq:select} gives
+\[
+       \delta\ge B_w\ge \tfrac34 D_W-O(D_*\log|G|).
+\]
+In particular $D_W=O((1+\log M)\delta)$.
+
+Put $I_Z=I(W;Z\mid T)$. Since $C_w$ is determined by $(W,T)$,
+the chain rule followed by adding $C_h$ to the observation gives
+\begin{align}
+ I_Z&\le I(C_w;Z\mid T)+I(W;C_h\mid C_w,T)+S_*\nonumber\\
+ &\le \E_s I(W_s;\X)+B_*+S_*\nonumber\\
+ &\le \tfrac14(D_W+I_0)+O((1+\log M)\delta).
+ \label{eq:IZ}
+\end{align}
+The middle inequality uses data processing at each fixed $T$ and
+independence from the first input. The last uses \eqref{eq:select}
+with $V_0=\X$. The selector may be correlated with every other
+part of $T$.
+
+Conversely the first two draws of Lemma~\ref{lem:couple} determine
+$\X$ from the two \emph{full} mixtures up to one field symbol per
+repeated slot. Since $D_t\le D_*$ we have
+$H(\X)\le2H(Z\mid T)+O(D_*)$. Therefore
+\begin{align*}
+ I_0
+ &\le 2H(Z\mid T)-H(X,V\mid W)+O(D_*)\\
+ &=2I_Z+2J_*+H(X,V\mid W)-2\ell+O(D_*)\\
+ &\le 2I_Z+O(\delta).
+\end{align*}
+Combining with \eqref{eq:IZ} leaves at most $I_0/2$ on the right,
+whence $I_0+I_Z=O((1+\log M)\delta)$.
+
+\subsection{Fixing the table}
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+In \eqref{eq:arrayloss} we have $D_t\le D_*$, $K\le K_*$,
+$E\le B_*$ and $J=J_*+I_Z-I(W;X,V)\le J_*+I_Z$.
+Proposition~\ref{prop:arrays} gives, for a constant $c_0$ independent
+of $n$ and $M$,
+\[
+       F\le nr+c_0(1+\log M)\delta.
+\]
+Choose and fix an integer $M\ge2$ with
+$c_0(1+\log M)\log(1+1/M)<1$. Such an integer exists since the
+left side tends to zero. Equation \eqref{eq:info} proves
+$\mathcal I\le n(Q+\lambda r)$ for every block.
+
+For a decoder with error probability at most $\epsilon$, conditioning
+on its error indicator bounds the conditional message entropy by
+$1+\epsilon\log|\mathcal M|$ for message set $\mathcal M$.
+Consequently
+\[
+ (1-\epsilon)\log(|\mathcal M_1||\mathcal M_2|)
+       \le n(Q+\lambda r)+2
+\]
+for joint average error at most $\epsilon$. Any independent random
+seeds or agreed time sharing independent of the messages can be fixed
+to a realization with no larger average error. Taking limits gives
+the upper bound. The zero-error code of Section~\ref{sec:channel}
+attains it in closure, also proving the full-rate assertion.
+\end{proof}
+
+\section{Finite actions and a sequence of tests}\label{sec:gap}
+
+We turn to Proposition~\ref{prop:tests}. The first ingredient tests
+one machine at a time. The second runs all those tests with the
+same finite list of local instructions.
+
+\begin{lemma}[Quantitative finite-action gap]\label{lem:gap}
+Given a Turing machine, one can compute a finite list of words in
+finitely many generators and a Boolean predicate on the bits
+$\ind\{wx=x\}$ for those words, together with an integer
+$\Lambda\ge1$. There is an absolute $c_1>0$ with the following
+properties.
+\begin{itemize}
+\item If the machine halts, some action by permutations on a nonempty
+finite set passes the predicate at every point.
+\item If it does not halt, every action on a nonempty finite set
+fails on at least a fraction $c_1\,2^{-10\Lambda}$ of its points.
+\end{itemize}
+The action is unrestricted, with inverse letters acting by actual
+inverses.
+\end{lemma}
+
+\begin{proof}
+We give the quantitative version of the conjunction argument in
+Peng \cite[Lemma~2.1]{peng}. Use the tailored game of
+\cite[Theorem~2.31]{bcv}. In the halting case it has a perfect
+$Z$-aligned permutation strategy commuting along edges. In the
+nonhalting case its synchronous quantum value is at most $1/2$.
+These are precisely the completeness assumption and the value
+convention in \cite[Definitions~6.5, 6.22, 6.24 and Theorem~7.3]{bclv}.
+In particular no conclusion about arbitrary commuting-operator
+strategies is needed.
+
+Take the maximum answer length $\Lambda$ on the support, discarding
+unused vertices. The game and the controlled linear constraints admit
+finite expansion. Enumerate the bounded random computation tree
+of the edge sampler and all readable answers at each sampled edge,
+using the finite game encoding of \cite[\S2.5 and Remark~5.8]{bcv}.
+Equivalently one can run all branches until they terminate. Follow
+the format checks of \cite[Definition~2.45]{bcv}. For malformed
+constraint data, impose the inconsistent row $1=0$ at that readable
+assignment. If a supported question has malformed length, every
+incident challenge rejects, so one may use the empty answer there
+and impose the inconsistent row on those challenges.
+
+Before applying the subgroup test, remove repeated questions as in
+\cite[\S2.1]{two}. In \cite[p.~55]{bcv} a loop $xx$ has just one
+answer, whereas Check~4 of \cite[Definition~7.1]{bclv} takes a product
+over each endpoint. Replace $xx$ by an edge of the same probability
+from $x$ to a fresh question $d_x$ with empty answer. Use the old
+predicate on the single answer at $x$. In a two-slot description,
+supply its readable bits to both slots and replace a parity equation
+$u\cdot a+v\cdot b+j=0$ by $(u+v)\cdot a+j=0$ over $\mathbb F_2$.
+This keeps the constant once. A row already indexed by the variables
+of $x$ alone is left unchanged.
+
+Indeed the projections for distinct answers to $x$ are orthogonal,
+so only equal answers contribute on a loop. The only projection at
+$d_x$ is the identity. Extending a strategy by it or deleting it
+preserves the success probability. The empty question introduces
+no observables, so the perfect aligned permutation strategy and
+edge commutation are preserved as well. The maximum answer length
+is unchanged.
+
+If both answers always have length zero, evaluate all challenges
+on the empty answers.
+Use a constant predicate indicating whether all pass, and take
+$\Lambda=1$ and a dummy generator. The two promises give the required
+conclusion.
+
+For positive maximum length, any empty answer can equivalently
+be padded by one ignored bit. Give this bit the identity observable
+in a perfect strategy and sum out the bit in an arbitrary strategy.
+This preserves the maximum length. Form the associated subgroup test of
+\cite[Definition~7.1]{bclv}. A finite permutation assignment and a
+uniform point give a finitely described strategy by taking the
+stabilizer of that point. Conversely such a strategy is represented
+in this way. For each challenge the subgroup test asks for membership
+of finitely many words in the stabilizer. This includes the words in
+the constraints chosen after reading the initial bits, by expanding
+over all possible answers. Membership means $wx=x$. Take the
+conjunction of the challenge predicates over the entire positive
+support. Perfect success in the halting case follows from
+\cite[Theorem~7.3(1)]{bclv} since a perfect finite strategy passes each
+positive challenge at every point.
+
+If the conjunction fails on fraction $\alpha$, the subgroup test
+accepts with probability at least $1-\alpha$. By
+\cite[Theorem~7.3(2)]{bclv} the game then has a synchronous quantum
+strategy of value at least $1-C\Lambda^4 2^{6\Lambda}\alpha$ for a
+universal $C>0$. In the nonhalting case
+\[
+        \alpha\ge (2C\Lambda^4 2^{6\Lambda})^{-1}
+             \ge (2C)^{-1}2^{-10\Lambda}.
+\]
+Decrease $c_1$ if needed for the zero-length case. This argument
+needs neither a uniform positive gap independent of $\Lambda$ nor
+the numerical value of $C$.
+\end{proof}
+
+\subsection{A fixed number of permutation generators}
+Regard $D$ as a subset of the positive integers. For each $i\ge1$ apply
+Lemma~\ref{lem:gap} to a machine that halts exactly when $i\in D$,
+giving $\Lambda_i$ and a predicate. We first rewrite all predicates
+using just three permutations, denoted $U_0,H_0,T_0$ in this section.
+
+Every permutation is a product of two involutions, allowing the identity. On each cycle
+in cyclic coordinates take $j\mapsto-j$ followed by $j\mapsto1-j$.
+To realize $a$ involutions $p_1,\ldots,p_a$ simultaneously, use $a$
+cyclic slots numbered from one, with two copies of the underlying
+set in each. Add a dummy involution if needed. Let $U_0$ move to the
+next slot, $H_0$ act as $p_j$ on the first copy in slot $j$ and
+trivially on the second, and $T_0$ exchange copies only in slot one.
+Set
+\[
+ H_j=U_0^{-(j-1)}H_0 U_0^{j-1},\quad
+ W_j=H_j T_0 H_j^{-1}T_0^{-1},\quad
+ w_j=\prod_{b=0}^{a-1} U_0^b W_j U_0^{-b}.
+\]
+The commutator $W_j$ acts as $p_j$ on both copies in the first slot
+and fixes the rest. Thus $w_j$ acts as $p_j$ on every copy. Substitute
+the two words for the factors of each original generator, in their
+composition order. This preserves a perfect finite action by repetition.
+For arbitrary $U_0,H_0,T_0$ the substituted words still give permutations,
+which is all that soundness requires.
+
+Convert each predicate to conjunctive normal form. Evaluate a clause
+by clearing a flag, evaluating each literal, disjoining its value into
+the flag, then checking the flag is one. A literal concerns a word in
+the six directed table letters $U_0^{\pm1},H_0^{\pm1},T_0^{\pm1}$.
+Reset a permutation accumulator to the identity, multiply on the
+left by the letters in order from right to left, then read whether
+the result fixes the current point. Apply the indicated negation
+when updating the flag. An empty clause always fails, an empty
+conjunction passes. No branch of this instruction list depends on
+the answers.
+
+\subsection{A schedule on a one-sided tape}
+Use a single deterministic machine, with cells $0,1,\ldots$, that
+computes and issues these lists successively. All commands are
+delivered at cell zero, called the origin. A finite track there
+records the phase while the head is away. Noncommand steps are idle
+instructions. The verification interval for $i$ is
+$[a_i,a_i+\ell_i)$, of length $\ell_i\ge\Lambda_i$, and contains the
+whole instruction list with any necessary idle steps. It is followed
+by a wait and then one output at time $r_i$. Arrange
+\begin{equation}\label{eq:delay}
+ r_i-a_i\ge100(\ell_i+i+1),\qquad r_{i+1}\ge r_i+2 .
+\end{equation}
+The verification and wait phases are called carry phases. There is
+at least one transition outside these phases before each verification.
+
+For clarity, a finite tape program can prepare the list on a work
+track and transport each instruction to the origin, returning there
+to end verification. It can pad with $\Lambda_i$ idle steps. To time
+the wait, run the verification routine again from its prescribed
+initial data on a separate track, suppressing its commands and
+inserting a hundred idle steps per simulated step. Store a copy of
+the index before starting, and add a delay of at least $100(i+1)$.
+This repeats only the verification routine. Preparation, cleanup and
+the control of the phase are ordinary finite tape operations. Hence
+all the times in \eqref{eq:delay} are computable without deciding any
+membership question.
+
+Encode tape symbols, tracks and the head state, if present, in one
+finite alphabet. A permanent marker at the origin distinguishes the
+boundary. The true letter $c(u,v)$ at time $u$ and cell $v$ is given
+by a fixed initial origin letter and blanks elsewhere, with update
+rules
+\begin{align*}
+ c(u+1,0)&=\Phi_0(c(u,0),c(u,1)),\\
+ c(u+1,v+1)&=\Phi(c(u,v),c(u,v+1),c(u,v+2)).
+\end{align*}
+Such rules follow by reading a head entering from a neighbouring
+cell in the preceding configuration. Define them arbitrarily on
+unused neighbourhoods. The origin letter specifies phase and command.
+The flag, accumulator and answers to the commands are \emph{separate}
+from this deterministic tape.
+
+\section{Implementing the schedule by local tests}\label{sec:local}
+
+Work on a nonempty finite set $\Omega$ with uniform measure $\mu$.
+We specify a fixed alphabet of labels and a fixed list of permutations
+and tests in the sense of Proposition~\ref{prop:tests}. It is useful
+to build in two maps with controlled fibre sizes.
+
+\subsection{Time and tape position}
+Put $q=8$. The label contains a time digit $j(x)\in[q]$ and a space
+digit in $[2]$, and bits for membership in sets $Z_0,B_0$. With
+permutations $F_j$ define $fx=F_j x$ when the time digit is $j$.
+Require for each $j$ that
+\begin{equation}\label{eq:digit}
+        j(x)=j\quad\Longleftrightarrow\quad F_j x\notin Z_0.
+\end{equation}
+Similarly define $h$ from the two space digits and two further
+permutations, using $B_0$ instead of $Z_0$. When these requirements
+hold everywhere, every point outside $Z_0$ has exactly $q$ preimages
+under $f$ and all others have none. The analogous multiplicity for
+$h$ is two. We arrange exactness below.
+
+The local tests also require
+\[
+       fhx=hfx,\qquad \ind_{B_0}(fx)=\ind_{B_0}(x),\qquad
+       \ind_{Z_0}(hx)=\ind_{Z_0}(x).
+\]
+Place a tape letter $c(x)$ at each point. At $x\in Z_0$ require the
+initial letter for the origin if $x\in B_0$ and a blank otherwise.
+Impose the updates
+\[
+ \begin{array}{ll}
+ c(fx)=\Phi_0(c(x),c(hx))&\text{if }x\in B_0,\\
+ c(fhx)=\Phi(c(x),c(hx),c(h^2x))&\text{for every }x.
+ \end{array}
+\]
+Thus $B_0$ indicates the origin and $Z_0$ indicates initial time.
+The letter is required to have the appropriate boundary marker.
+
+The label has an activation bit. At every origin in a carry phase it
+must agree at $x$ and $fx$. Require the reward bit to be one exactly
+at active origin outputs. Activation acts as a proposed positive
+answer to the membership question. The next tests control whether
+such an answer can persist.
+
+\subsection{Verification at an active origin}
+In addition to the three table permutations use a permutation $V_0$
+for the accumulator. Include in the label a clause flag, an assertion
+bit and a colour from three colours. At every active origin verification
+point $x$ with time digit $j$ impose the following.
+\begin{enumerate}
+\item For each directed table letter $G_0$ require $G_0x$ to have
+the same origin status, activation, time digit and tape letter as $x$,
+and require $G_0fx=fG_0x$.
+\item On a reset require $V_0fx=fx$. On multiplication by $G_0$
+require $V_0fx=F_jG_0 V_0x$. On all other steps require
+$V_0fx=F_j V_0x$.
+\item On a literal read, if the assertion bit is one require $V_0x=x$.
+If it is zero require different colours at $x$ and $V_0x$. Update
+the flag at $fx$ by disjoining the current flag with the assertion
+bit, negated for a negative literal. On a clause start set the next
+flag to zero. At the end check that the current flag is one. Preserve
+the flag at every step other than a start or a literal read.
+\end{enumerate}
+No preservation by a table letter is required of the flag, colour
+or assertion. The colour test lets an honest literal read certify
+inequality. Colour every nontrivial cycle of the current permutation
+properly with three colours. The two branches force the assertion
+to be truthful whenever the tests hold.
+
+All piecewise expressions in $f,h$ expand into finitely many cases on
+digits at bounded word images. The prescription thus uses only Boolean
+tests and equalities of words conditional on labels. In particular it
+has fixed radius even though the words being evaluated by the machine
+grow without bound.
+
+\subsection{Repairing the fibre sizes}
+Suppose a fraction $\alpha$ of points fail at least one test. Pass
+to $q$ identical disjoint copies if necessary for divisibility.
+Fractions are unchanged. Write $L_j$ for the time digit classes.
+By \eqref{eq:digit}, $\mu(F_j L_j\mathbin{\triangle}Z_0^c)\le\alpha$.
+Summing sizes gives $\mu(Z_0^c)=1/q+O(\alpha)$, and every $L_j$
+has that size up to $O(\alpha)$. Move $O(\alpha)$ mass between
+classes to make them equal and adjust $Z_0^c$ to size $|\Omega|/q$.
+For each $j$ its new digit image and the new target differ on
+$O(\alpha)$ mass and have equal size. Compose $F_j$ on the left
+with the transpositions pairing their two differences. This makes
+\eqref{eq:digit} exact. Do the same for $h$.
+
+The changed labels and permutations cost $O(\alpha)$ in normalized
+Hamming distance. Inverses change by the same fraction as the
+permutations. A word of fixed length changes only at the union of
+the preimages of the changed sets at its successive letters, and
+the same holds for its label readings. Thus after repair the fraction
+$\eps$ of failed points is $O(\alpha)$. The reward bit itself can
+be left untouched. It suffices to prove the desired upper bound
+assuming the fibre sizes exact.
+
+\subsection{A failed computation has a local witness}
+Let $\bad$ be the union of failure sets after repair. For $i\notin D$
+write $\ell_i=l$ and let $D_i$ consist of points whose successive
+images $f^t x$, $0\le t<l$, are active origins with tape letters
+$c(a_i+t,0)$. We claim
+\begin{equation}\label{eq:badindex}
+          \mu(D_i)\le c_1^{-1}2^{10\Lambda_i}(7q)^{3l+2}\eps .
+\end{equation}
+
+Let $E_i$ consist of points from which $\bad$ can be reached by a
+word of length at most $3l+1$ in $f$ and the six directed table
+letters. Each letter has preimage multiplicity at most $q$, so
+$\mu(E_i)\le (7q)^{3l+2}\eps$ by summing a geometric series.
+For $x\in D_i\setminus E_i$ and every table word $w$ of length
+at most $l$, we have
+\[
+ wx\in D_i,\qquad f^t wx=w f^t x\quad(0\le t\le l),
+\]
+with identical time digits along both trajectories for $t<l$.
+Indeed, extend a word by one letter on the left. At each time before
+$l$ on the preceding trajectory the preservation tests give the new
+data and the commutation test advances the identity by one time
+step. Each tested starting point is within the chosen radius.
+This proves the assertions by induction, including the last
+commutation at $t=l-1$.
+
+Write $j_t=j(f^t x)$ and $F^{(t)}=F_{j_{t-1}}\cdots F_{j_0}$,
+with $F^{(0)}$ the identity. Then $f^t wx=F^{(t)}wx$. After each
+reset the accumulator obeys
+\begin{equation}\label{eq:acc}
+                  V_0 f^t x=F^{(t)}v x
+\end{equation}
+for the current accumulated word $v$. The reset gives this at the
+next step with the empty word. Multiplication follows since
+$G_0F^{(t)}v x=F^{(t)}G_0v x$, using the two trajectory identities
+for $v$ and $G_0v$. These words have length at most $l$. Other steps
+preserve \eqref{eq:acc} by the digit rule. At a read, invertibility
+of $F^{(t)}$ shows that $V_0 f^t x=f^t x$ exactly when $v x=x$.
+The flag updates therefore prove the whole predicate at $x$.
+
+For each table generator restrict to pairs with both points in $D_i$
+and extend this partial bijection to a permutation of $D_i$. Use its
+inverse for inverse letters. From $x\in D_i\setminus E_i$ all paths
+of length at most $l$ used in the predicate stay in $D_i$, so the
+completed action agrees along every such path, also for inverse steps.
+If $D_i$ is nonempty, the failure fraction in this finite action is
+at most $\mu(E_i)/\mu(D_i)$. Lemma~\ref{lem:gap} proves
+\eqref{eq:badindex}, which also holds when $D_i$ is empty.
+
+\section{Counting rewards}\label{sec:count}
+Define
+\begin{equation}\label{eq:r}
+ r=\frac{1-1/q}{2}\sum_{i\in D}q^{-r_i}.
+\end{equation}
+We prove Proposition~\ref{prop:tests} with this number.
+
+\subsection{What a local error can cost}
+For every $A_0\subseteq\Omega$ the exact time fibres give the identity
+\begin{equation}\label{eq:renew}
+      \mu(A_0)=\sum_{t\ge0}q^{-t}\mu(Z_0\cap f^{-t}A_0).
+\end{equation}
+Indeed the one-step formula is
+$\mu(A_0)=\mu(Z_0\cap A_0)+q^{-1}\mu(f^{-1}A_0)$, and the
+remainder on iteration tends to zero. Since $\mu(B_0)=1/2$ and
+$\mu(f^{-1}B_0\mathbin{\triangle}B_0)\le\eps$, it also gives
+\begin{equation}\label{eq:start}
+  \big|\mu(Z_0\cap B_0)-(1-1/q)/2\big|\le\eps/q .
+\end{equation}
+
+For $x\in Z_0$ call the history to time $t$ faulty if
+$h^v f^u x\in\bad$ for some $u,v\ge0$ with $u+v\le t$.
+Let $A_t$ be the set of these starting points. Summing first over
+the times influenced by each possible failure gives
+\begin{align}
+ \sum_{t\ge0} q^{-t}\mu(A_t)
+ &\le \frac{1}{1-1/q}\sum_{v\ge0}q^{-v}
+       \sum_{u\ge0}q^{-u}\mu(Z_0\cap f^{-u}h^{-v}\bad)\nonumber\\
+ &=\frac{1}{1-1/q}\sum_{v\ge0}q^{-v}\mu(h^{-v}\bad)
+ \le \frac{\eps}{(1-1/q)(1-2/q)} .
+ \label{eq:triangle}
+\end{align}
+The equality uses \eqref{eq:renew} on each $h^{-v}\bad$. Bounding
+each time preimage separately by $q^u\mu(h^{-v}\bad)$ would give a
+divergent inner sum.
+
+On a history without these faults the origin status persists. If
+$x\in B_0$ then
+\[
+              c(h^v f^u x)=c(u,v)\qquad (u+v\le t).
+\]
+At time zero the whole initial row in the triangle is in $Z_0$ by
+the preservation test along $h$. Points at positive distance cannot
+be in $B_0$ by the range of $h$. For the induction use commutation at
+the successive points to obtain
+$fh^v f^u x=h^v f^{u+1}x$ where needed. The previous row contains
+the neighbours for the interior update and cells zero and one for
+the boundary update. This proves the claim by induction on $u$.
+
+Apply \eqref{eq:renew} to the reward set. After charging faulty
+histories by \eqref{eq:triangle}, every contribution starts in
+$Z_0\cap B_0$ and occurs at an output time $r_i$. For $i\in D$ these
+contributions total at most $r+O(\eps)$ by \eqref{eq:start} and
+summability of the weights. For $i\notin D$, activation at the output
+forces activation all the way back through the wait and verification.
+Thus $f^{a_i}x\in D_i$. The corresponding contribution is at most
+\[
+ q^{-r_i}\mu(f^{-a_i}D_i)
+ \le q^{-(r_i-a_i)}\mu(D_i)
+ \le c_1^{-1}q^{-(r_i-a_i)}2^{10\Lambda_i}(7q)^{3\ell_i+2}\eps .
+\]
+Since $7q<2^6$, $\Lambda_i\le\ell_i$ and $q=8$, the coefficient of
+$c_1^{-1}\eps$ is at most
+$2^{-300(\ell_i+i+1)+28\ell_i+12}$ by \eqref{eq:delay}. The sum
+over $i$ is finite. This proves the upper bound after repair. The
+repair estimate gives \eqref{eq:local} on the original assignment.
+
+\subsection{Finite assignments approaching the bound}
+For $b\in\{q,2\}$ and horizon $H\ge3$, make ordinary levels
+$0,\ldots,H-1$ of sizes $(b-1)b^{H-t}$ at level $t$, and a tail
+of size $b$. The total is $b^{H+1}$. Split every level and the tail
+into $b$ equal digit slices. For each digit map its slice of each
+level $t<H-1$ bijectively to level $t+1$. Map its slices of the
+last level and tail together bijectively to the tail, since their
+sizes are $b-1$ and one. These partial maps extend to permutations,
+each taking its digit set exactly onto the complement of level zero.
+
+Take the product of the time and space constructions with one more
+finite set of table coordinates. The time and space permutations
+each change only their own factor. Use their level-zero sets for
+$Z_0,B_0$. On ordinary levels use the true letters $c(u,v)$.
+The boundary flags and commutations are exact. All errors in the
+updates are confined to the last time level or tail and the last
+two space levels or tail. Their combined measure tends to zero as
+$H$ tends to infinity.
+
+At the origin activate each interval from verification through output
+for $i\in D$, and no others. Truncate at the horizon. This satisfies
+the carry rule away from the tail boundary because each interval
+has a preceding non-carry step. Choose a common finite table set
+supporting perfect actions for the finitely many such verifications
+meeting the horizon. Take the product of their witness sets and use
+one factor per verification. At each ordinary active verification
+level let the table letters act by the corresponding permutations
+on that set, constant throughout the interval. Keep them the same
+for the first following level, so commutation holds also on the last
+verification transition. This is possible because of the wait.
+
+At each such level use the prescribed accumulator permutation on
+the table set, and its updated permutation on the next level. One
+can start it at the identity. On an idle step $F_j$ advances the
+time coordinate and preserves the table coordinate, as required
+by the accumulator test. Set the literal assertions and flags to
+their actual values at each table point. At each read choose the
+three-colouring of the nontrivial cycles described above. All these
+permutations act within the table factor at a fixed pair of time
+and space coordinates and hence define global permutations. Complete
+unused levels arbitrarily, setting the reward bit by its defining
+rule. Failures still have measure tending to zero. Only existence
+of the finite assignments is asserted. The finitely many correct
+membership bits used to choose them need not be found effectively.
+
+For ordinary output times $r_i<H$ with $i\in D$, the mass of the
+active origin level is exactly $(1-1/q)q^{-r_i}/2$. The tail mass vanishes, so the reward fractions tend to~\eqref{eq:r}.
+
+\subsection{The degree of the limit}
+The times are computable, strictly increasing and separated by at
+least two. In the sum in \eqref{eq:r}, after the term of index $i$
+the remaining weight is at most $q^{-r_i}/(q^2-1)$, whether or not
+$i\in D$. A membership oracle computes the sum by truncation.
+Conversely, divide out the known prefactor and successively subtract
+the already recovered terms. Approximate the remainder within
+$q^{-r_i}/8$ and compare to $q^{-r_i}/2$ to decide membership of
+$i$. This proves $\deg_T r=\deg_T D$ and completes the proof of
+Proposition~\ref{prop:tests}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Theorem~\ref{thm:transfer} to Proposition~\ref{prop:tests}.
+The numbers $Q$ and $\lambda$ in \eqref{eq:Q} are computable for the
+fixed integers defining the channel, with $\lambda>0$. The affine
+formula \eqref{eq:value} and its inverse preserve the Turing degree.
+Taking $D$ to be the halting set gives $\mathbf 0'$. Maximal error
+is covered by the zero-error lower bound and the average-error upper
+bound.
+\end{proof}
+
+\section{Consequences and a boundary case}\label{sec:scope}
+
+\topic{The corner of the region}
+The two-sided example in \cite[Theorem~1.1]{two} gives a curved
+boundary arc. For the Z-interference channel here, a single point
+maximizes every supporting functional in the following range.
+For any computable weights $\beta_1\ge\beta_2>0$, the maximum of
+$\beta_1 R_1+\beta_2 R_2$ on each of the three closed regions is
+\[
+             (\beta_1-\beta_2)C_1+\beta_2\capa .
+\]
+Indeed $R_1\le C_1$ by the output alphabet bound and
+$R_1+R_2\le\capa$, with simultaneous equality in closure. For strict
+inequality of the weights this forces the unique maximizing point
+$(C_1,\capa-C_1)$. Its second coordinate and the support value both
+have degree $\deg_T D$. Even if receiver one must get the full word
+verbatim at each length, the supremal second rate is $\capa-C_1$.
+Here the hidden part of the first encoding may be designed jointly
+with the second code.
+
+\begin{proposition}[Degree spectrum]\label{prop:spectrum}
+Among finite deterministic Z-interference channels, the possible
+Turing degrees of $\zero$ are exactly the computably enumerable
+degrees, and the same holds for $\capa$. Every such degree occurs
+for both quantities on the same channel.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:main} gives the realization assertion.
+At each fixed length exhaustive enumeration gives the maximum product
+of message sizes for zero error. Indeed the encoders are injective,
+and all input words, codebooks and decoder tables are finite. Repetition
+gives the supremum of the resulting normalized log products as $\zero$.
+Thus $\zero$ is lower semicomputable.
+
+For the average-error sum, let $A^n,B^n$ denote the two input words
+and $O_1^n,O_2^n$ the output words. Then
+\[
+ \capa=\sup_{n\ge1}\ \sup_{P_{A^n}P_{B^n}}
+      \frac{I(A^n;O_1^n)+I(B^n;O_2^n)}{n}.
+\]
+The error bound at the end of Section~\ref{sec:loss} gives the
+converse by data processing. For achievability treat each input
+word as one letter and apply the independent random coding argument
+below to repetitions of this enlarged channel. The distribution
+within each word need not factor. Rational laws are dense for each
+$n$, and their information sums are computable. By continuity,
+enumerating these laws and taking successively better rational lower
+bounds proves lower semicomputability of $\capa$.
+
+An irrational lower semicomputable real has the degree of its
+computably enumerable strict lower cut in the rationals. An
+approximation oracle decides each strict comparison by refinement,
+and a cut oracle gives approximations by bisection. A rational real
+has computable degree. This proves the other inclusion.
+\end{proof}
+
+\topic{Effective block lengths}
+For a noncomputable
+example, no computable function of $k$ can bound a length sufficient
+to get within $2^{-k}$ of $\zero$. Taking the maximum up to that bound
+and evaluating its logarithm to sufficient precision would compute
+$\zero$. Exact attainment by a finite zero-error code is likewise
+impossible for that example.
+
+\topic{When the second receiver sees only the visible first input}
+Suppose more generally that $O_1=f(a)=X$ and $O_2=g(X,b)=Y$ for a
+finite deterministic channel. Then its ordinary average-error sum
+capacity is the computable number
+\begin{equation}\label{eq:special}
+    \max_{P_X P_B}\big[H(Y)+H(X\mid Y,B)\big],\qquad X\in\im f ,
+\end{equation}
+where $B$ is the second input. This is the deterministic case of
+Nair, Xia and Yazdanpanah \cite[Proposition~2]{nxy}, after replacing
+the first input by $X$, interchanging users and taking weight
+$\lambda=1$. In particular it includes every injective $f$.
+We include a short proof to exhibit the effective bound.
+For the converse use independence and determinism to
+write the block information sum as
+\begin{align*}
+ H(X^n)+I(B^n;Y^n)
+ &=H(Y^n)+H(X^n\mid Y^n,B^n)\\
+ &\le\sum_{i=1}^n\big[H(Y_i)+H(X_i\mid Y_i,B_i)\big].
+\end{align*}
+Each term has a product input law. For the reverse bound choose one
+representative for each $X$ and draw independent codebooks with the
+two product distributions across time. For each link with input $L$
+and output $O$, use the information density
+$\log(P_{O\mid L}(O\mid L)/P_O(O))$ of its induced one-letter law.
+The transmitted pair has independent repetitions of this law in the
+ensemble. A wrong codeword is independent of the output, and under
+that product law the exponential to base two of the block information
+density has mean one. Thus the probability any wrong word exceeds
+threshold $n(R+\eta)$ is at most $2^{-n\eta}$ for at most $2^{nR}$
+messages. The true word exceeds it with probability tending to one
+if $R+\eta<I(L;O)$, by the law of large numbers. Use a single message
+when the mutual information is zero. A union bound and averaging give
+deterministic codes approaching $H(X)$ and $I(B;Y)$ simultaneously.
+Their sum is the objective in \eqref{eq:special}.
+
+For computability, approximate the two input simplexes by rational
+grids. Total variation error in the joint law is at most the sum of
+the two input errors, also after taking images and marginals. For
+two laws on $a$ symbols at distance $u$, couple them to agree with
+probability $1-u$ by using their common masses. Conditioning on the
+disagreement indicator bounds the entropy difference by
+$h_2(u)+u\log a$. This gives an effective modulus for each entropy
+in \eqref{eq:special}, writing conditional entropy as a difference.
+The hidden first input choices affecting receiver two in
+\eqref{eq:outputs} are therefore essential to the example.
+
+\appendix
+\section{An alternative finite-action gap}\label{app:gap}
+
+This appendix gives an independent way to obtain the input of
+Lemma~\ref{lem:gap}, using Fu, Yu, Zhang and Zhao
+\cite[Theorem~1]{fu} in place of \cite{bclv,bcv}. In this version
+one may take $\Lambda=1$. The resulting schedule and channel can
+differ from those above.
+
+The external theorem produces a finite system of sign equations,
+each involving three distinct variables. On halting there are
+self-adjoint unitaries in a common nonzero finite dimension that
+commute within each equation and have the prescribed products.
+On nonhalting the entangled value of the following game is at most
+$0.9135$. Alice receives a uniformly random equation and must give a
+satisfying triple of signs. Bob receives just one of its variables,
+chosen uniformly, and must give the same sign. This is the game
+specified in \cite[pp.~3--4]{fu}. An empty system, if allowed, may
+be treated as a constant success.
+
+Use permutations for every variable and one additional symbol $J$.
+Test that they square to the identity, that $J$ commutes with them
+all, and that $J$ fixes no point. For an equation with right hand side
+$(-1)^b$ require $XYZ=J^b$ in all six orders. Each equality of words
+is a fixed-point predicate after multiplication by an inverse.
+Conjoin all tests.
+
+\subsection{Exact solutions}
+On halting set $J=-I$ in the operator solution. We explain why the
+resulting matrix identities can be preserved in a finite group.
+The finitely many entries generate a field $K$ over $\mathbb Q$.
+Take a maximal algebraically independent subset $t_1,\ldots,t_a$
+of these generators. Then $K$ is a finite extension of
+$\mathbb Q(t_1,\ldots,t_a)$, since each remaining generator is
+algebraic. Regard the matrices as linear maps over this smaller
+field by choosing a basis of the extension. They still square to the
+identity and $J$ is still minus the identity.
+
+Clearing denominators puts all entries in $\Z[t_1,\ldots,t_a,1/P]$ for a nonzero integer
+polynomial $P$. Specialize the variables to integers avoiding its
+zeros and reduce modulo an odd prime not dividing the resulting
+integer. All product identities persist, and the generators are
+invertible by their square identities. In the finite image $J$ is nonidentity.
+The regular action therefore passes every test at every point.
+
+\subsection{Approximate permutations give a strategy}
+Let $\rho=10^{-10}$. Suppose the conjunction fails on at most a
+fraction $\rho$ of a finite set of size $N$. Replace each permutation
+on cycles of length greater than two by the identity there. This
+changes at most $\rho N$ points per permutation by the square tests.
+Use the resulting real symmetric permutation matrices $A_j,J$.
+Write $\|L\|_2^2=\operatorname{Tr}(L^*L)/N$ and $S=(I-J)/2$. Then
+$S$ is a projection with $\|S\|_2^2\ge(1-2\rho)/2$ by the original
+test for fixed points of $J$ and the change to $J$.
+
+Two permutation matrices at normalized Hamming distance $\eta$ have
+squared distance $2\eta$ in this norm. A product changes in Hamming
+distance by at most the sum of the factor changes. Thus the commutation
+and ordered equation tests, each with at most four factor changes
+across the two sides, give
+\begin{equation}\label{eq:refl}
+ \|[A_j,S]\|_2\le2\sqrt\rho,\qquad
+ \|(A_X A_Y A_Z-(-1)^bI)S\|_2\le4\sqrt\rho .
+\end{equation}
+For the first bound divide $\sqrt{10\rho}$ by two. For the second
+use $J^b S=(-1)^b S$ and the operator norm bound on $S$. Comparing
+the orders $ZXY$ and $ZYX$ and multiplying on the left by $A_Z$
+gives $\|[A_X,A_Y]S\|_2\le8\sqrt\rho$.
+
+Use the unit vector proportional to
+$\sum_{a,b'}S_{a b'}\,e_a\otimes e_{b'}$. Bob measures $A_j^\mathsf T$.
+Alice measures $A_X$ and then $A_Y$, with projections
+$P_x=(I+x A_X)/2$, $Q_y=(I+y A_Y)/2$, and reports
+$x,y,(-1)^bxy$. The operators $Q_yP_x$ form the successive
+measurement with $\sum_{x,y}P_x Q_y P_x=I$.
+For Alice's reported sign $c=c(x,y)$ on variable $j$, the mismatch
+probability conditional on the questions is
+\[
+       \frac{1}{4\|S\|_2^2}\sum_{x,y=\pm1}
+            \|Q_y P_x(SA_j-cS)\|_2^2.
+\]
+Indeed Bob's opposite outcome multiplies the matrix $S$ on the right
+by $(I-cA_j)/2$.
+
+In each summand first commute $A_j$ through $S$ at cost
+$2\sqrt\rho$ in norm. For $j=X$ the remainder vanishes. For $j=Y$
+move $A_Y$ through $P_x$ on $S$ at cost at most $4\sqrt\rho$,
+and use $Q_yA_Y=yQ_y$. For $j=Z$, the order $YXZ$ in
+\eqref{eq:refl} gives
+$\|A_Z S-(-1)^b A_X A_Y S\|_2\le4\sqrt\rho$ after left multiplication
+by $A_X A_Y$. Use $P_x A_X=xP_x$ and the same commutation with
+$P_x$ as before. Thus every norm is at most $10\sqrt\rho$. The
+loss is at most $100\rho/\|S\|_2^2<0.0865$, contradicting the
+nonhalting bound. This proves the alternative gap.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{two}
+\href{https://github.com/devinokeefe/information-theory/tree/1849ec7508a989718b519b86c4e921453d98048c/papers/interference-channel}{\emph{A two-user interference channel with noncomputable capacity}}.
+Preprint, 15 December 2026. GitHub, \texttt{devinokeefe/information-theory},
+revision \texttt{1849ec7}.
+
+\bibitem{multi}
+\href{https://github.com/anadim/information-theory/tree/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels}{\emph{Multi-User Information Theory Is Uncomputable}}.
+GitHub, \texttt{anadim/information-theory}, revision \texttt{afdd40a}.
+
+\bibitem{bclv}
+L.~Bowen, M.~Chapman, A.~Lubotzky and T.~Vidick.
+\emph{The Aldous--Lyons conjecture I: Subgroup tests}.
+\href{https://arxiv.org/abs/2408.00110v1}{arXiv:2408.00110v1}.
+
+\bibitem{bcv}
+L.~Bowen, M.~Chapman and T.~Vidick.
+\emph{The Aldous--Lyons conjecture II: Undecidability}.
+\href{https://arxiv.org/abs/2501.00173v1}{arXiv:2501.00173v1}.
+
+\bibitem{fu}
+H.~Fu, N.~Yu, X.~Zhang and T.~Zhao.
+\emph{$\mathrm{LIN\text{-}MIP}^*=\mathrm{RE}$}.
+\href{https://arxiv.org/abs/2612.47621v1}{arXiv:2612.47621v1}.
+
+\bibitem{ggmt}
+W.~T.~Gowers, B.~Green, F.~Manners and T.~Tao.
+\emph{Marton's conjecture in abelian groups with bounded torsion}.
+\href{https://arxiv.org/abs/2404.02244v2}{arXiv:2404.02244v2}.
+
+\bibitem{nxy}
+C.~Nair, L.~Xia and M.~Yazdanpanah.
+\emph{Sub-optimality of the Han--Kobayashi achievable region for
+interference channels}.
+\href{https://arxiv.org/abs/1502.02589v1}{arXiv:1502.02589v1}.
+
+\bibitem{peng}
+X.~Peng. \emph{Noncomputability of capacity in classical multiuser
+channels}. \href{https://hexagonmath.org/pdf/2612.02428v1}{Hexagon preprint 2612.02428v1}.
+
+\bibitem{xiao}
+M.~Xiao. \emph{The uncomputability of quantum capacity}.
+\href{https://arxiv.org/abs/2612.19998v1}{arXiv:2612.19998v1}.
+\end{thebibliography}
+\endgroup
+\end{document}
