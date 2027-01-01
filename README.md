@@ -24,7 +24,13 @@ The [additional Lean proofs](lean/field/README.md) cover the field lemma, mixtur
 
 ## Additional Lean checks
 
-Lean proves the zero-error full-rate construction given the approximating assignments. It also gives an executable nondecreasing sequence of rational lower bounds converging to zero-error sum capacity for every finite deterministic Z-channel with nonempty inputs. The matching sum upper bound uses the finite converse as a hypothesis. The entropy proof, machine reduction and degree classification remain outside Lean. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean proves the zero-error full-rate construction given the approximating assignments. It also gives an executable nondecreasing sequence of rational lower bounds converging to zero-error sum capacity for every finite deterministic Z-channel with nonempty inputs. The matching sum upper bound uses the finite converse as a hypothesis. The new extension below supplies further entropy and coding results. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+For every finite deterministic Z-channel with nonempty inputs, Lean proves the average-error sum-capacity formula over rational product laws on blocks and gives nondecreasing rational lower approximations. The equality across three error criteria still needs the array estimate and the construction hypotheses. The degree classification remains outside Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 

@@ -1,0 +1,62 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking extension/UniformTrials.lean
+Checking extension/RandomBooks.lean
+Checking supplement/Model.lean
+Checking supplement/Code.lean
+Checking supplement/Rates.lean
+Checking supplement/Blocks.lean
+Checking supplement/Corner.lean
+Checking supplement/Region.lean
+Checking supplement/Search.lean
+Checking supplement/Cut.lean
+Checking supplement/Errors.lean
+Checking supplement/Converse.lean
+Checking extension/Ensemble.lean
+'ZCorner.Channel.Design.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/EmpiricalInformation.lean
+Checking extension/AverageFormula.lean
+'ZCorner.Channel.block_at_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Channel.average_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/FibreEntropy.lean
+Checking extension/InformationEntropy.lean
+Checking supplement/Approximation.lean
+Checking supplement/Cyclic.lean
+Checking supplement/Fibre.lean
+Checking supplement/Transfer.lean
+Checking extension/GameLoss.lean
+Checking extension/MaskedConverse.lean
+'ZCorner.Game.masked_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Game.losses_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Game.masked_fano' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/UnmatchedRows.lean
+'ZCorner.FiniteLaw.unmatched_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/SlotCharge.lean
+'ZCorner.Game.unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/EntropySampling.lean
+Checking extension/SelectorBound.lean
+'ZCorner.FiniteLaw.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/SelectorCost.lean
+'ZCorner.Game.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Game.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/TwoReadings.lean
+'ZCorner.FiniteLaw.two_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/FieldReadings.lean
+Checking extension/RewardExtremes.lean
+'ZCorner.Game.universal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Game.unrewarded_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Game.rewarded_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Game.unrewarded_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ArrayTransfer.lean
+'ZCorner.Game.delta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/AverageSearch.lean
+'ZCorner.Channel.avg_strict_lower_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/AverageApproximation.lean
+'ZCorner.Channel.avgLower_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Channel.avgLower_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Channel.avgLower_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/FromArrays.lean
+'ZCorner.Game.block_of_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZCorner.Game.sums_of_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/ArrayRows.lean
+'ZCorner.Game.unmatched_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/SearchExamples.lean
