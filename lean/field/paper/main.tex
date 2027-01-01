@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Five field values and two ratios},pdfauthor={Mack Grenfell},
+pdfsubject={Lean supplement. Developed and written with OpenAI Codex under Mack Grenfell's direction. No human mathematical review or peer review.},
+linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Five field values and two ratios}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{coal}#1.}\enspace}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\parindent}{1.2em}
+\linespread{1.02}\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Five field values and two ratios\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 31 December 2026\par}
+\vspace{13pt}
+This Lean supplement to \emph{Noncomputable sum capacity of a deterministic
+Z-interference channel} proves the field lemma and several deterministic steps
+in the recovery of permutations. The entropy estimates, existence of a good
+monomial approximation and capacity theorem remain outside its scope.\par
+\endgroup
+
+\topic{Field lemma}
+For every finite alphabet $\mathcal A$ and every natural number $B$, there
+is a prime $p>\max\{B,|\mathcal A|\}$ and an injection
+$\sigma:\mathcal A\to\mathbb F_p^\times$ such that the two values
+\[
+ G_j(z)=\frac{(z_2-z_1)(z_j-z_0)}{(z_2-z_0)(z_j-z_1)},\qquad j=3,4,
+\]
+determine the ordered tuple $z$ of five distinct elements of the image.
+
+\topic{Proof}
+Write $f_i$ and $g_i$ for the letters in two ordered tuples, each without
+repetitions. Assign an integer to each letter. Suppose the two cross-multiplied
+equalities hold for every assignment, including those where a denominator
+vanishes. We first show that $f=g$.
+
+Give $f_2$ and $f_1$ the same integer and make no other identifications.
+Both numerators for $f$ vanish and both denominators are nonzero.
+Hence both numerators for $g$ vanish. The only pair of letters that
+can account for both zeros is $\{g_2,g_1\}$, since $g_3\ne g_4$.
+Thus $\{g_2,g_1\}=\{f_2,f_1\}$. Identifying $f_2$ and $f_0$ instead
+gives $\{g_2,g_0\}=\{f_2,f_0\}$ by the denominator argument.
+Intersection fixes position 2 and then positions 1 and 0. Identifying
+$f_j$ with $f_0$ in turn now fixes each of the remaining positions.
+
+Take all the cross-multiplied differences, the individual variables
+and their pairwise differences. Retain the polynomials that are nonzero
+at some integer assignment. One assignment avoids all their zeros.
+Indeed, given an assignment avoiding the first few and one avoiding the
+next, restrict to the line from the former at $t=0$ to the latter at
+$t=1$. Each restricted polynomial is nonzero at an endpoint. Their
+product is a nonzero univariate polynomial, so some integer $t$ works.
+
+Choose a prime above the stated bound and larger than the absolute
+value of the resulting nonzero product. Reduction modulo this prime
+preserves every required inequality. In particular every denominator
+for distinct letters stays nonzero. The two ratios therefore separate
+the tuples.\nobreak\hfill$\square$
+
+\topic{Formal statement}
+In \texttt{Capacity.field\_lemma} a tuple is an injection from the five
+positions into the alphabet. The map $\sigma$ takes values in
+$\mathbb Z/p\mathbb Z$ with a separate proof that each value is nonzero.
+The statement allows alphabets of size below five, for which the
+separation condition is vacuous.
+
+\medskip
+\noindent{\footnotesize\color{slate}\textit{Provenance.}
+Developed and written with OpenAI Codex under Mack Grenfell's direction.
+There has been no human mathematical review or peer review.\par}
+
+\newpage
+{\large\bfseries\color{coal}\noindent From the mixtures to a matching\par}
+\topic{Normalisation}
+At one coordinate write $Z_j=a+z_jb$ over a field, with the $z_j$
+pairwise distinct. Put
+\[
+ S=\frac{z_2-z_1}{z_0-z_1}Z_0,\qquad
+ R=\frac{z_2-z_0}{z_1-z_0}Z_1.
+\]
+Then $S+R=Z_2$. Writing $s=S/(z_2-z_1)$ and $r=R/(z_2-z_0)$ gives
+$b=s+r$ and $a=-z_1s-z_0r$. Thus any two of $S,R,Z_2$ recover $(a,b)$.
+For $j=3,4$ the same substitution gives
+\[
+ Z_j=(z_j-z_1)s+(z_j-z_0)r
+     =\frac{z_j-z_1}{z_2-z_1}\big(S+G_j(z)R\big).
+\]
+
+\topic{Graph rank}
+For $N$ with $m$ columns and diagonals of compatible sizes, write
+$D(x)=\diag(x)$ and $\rho_N(x,y)=\rk(ND(x)-D(y)N)$.
+The map $(v,w)\mapsto(v+Aw,Bv+Cw)$ with $A$ of size $m\times m$
+has rank $m+\rk(BA-C)$. Its kernel projects bijectively to
+$\ker(BA-C)$ by forgetting $v=-Aw$. Taking $A=D(x)$, $B=N$ and
+$C=D(y)N$ gives $m+\rho_N(x,y)$.
+
+\topic{Decoding}
+Let $x,y$ now be column and row lists from a finite set $E$.
+For functions $u,v,F$ from $E$ to a field $K$, write
+$\rho(F)=\rho_N(F\circ x,F\circ y)$. If $F$ is constant on the joint
+fibres of $u,v$, then
+\[
+ \rho(F)\le |E|\big(\rho(u)+\rho(v)\big).
+\]
+Indeed, for a fixed row symbol $b$, write
+\[
+ F(a)-F(b)=(u(a)-u(b))c_b(a)+(v(a)-v(b))d_b(a).
+\]
+Divide by the first nonzero difference, setting the unused coefficient
+to zero. If both vanish take both coefficients zero. On the rows
+labelled $b$, the matrix for $F$ is therefore a sum of the matrices
+for $u,v$ with columns rescaled. Setting all other rows to zero cannot
+increase rank. Summing over $b$ proves the bound. Taking $E$ to be the
+ordered injections of five positions into $\mathcal A$ and $u,v$ to be
+the two ratios controls every inverse coefficient with the same constant.
+
+\topic{Matching}
+Let $P$ be a square minor of $N$ on row and column lists $r,c$.
+Suppose $M$ has one nonzero in each row $i$, at column $\pi(i)$,
+where $\pi$ is a bijection. For symbol lists $a,b$ and injective
+$\sigma$, the checked estimate is
+\[
+ \#\{i:b_{r(i)}\ne a_{c(\pi(i))}\}
+ \le \rho_N(\sigma\circ a,\sigma\circ b)+2\rk(P-M).
+\]
+Restriction to the minor cannot increase rank. Replacing $P$ by $M$
+costs at most $\rk(P-M)$ in each product. Reordering the columns
+then gives a diagonal matrix with one nonzero per disagreement.
+\end{document}

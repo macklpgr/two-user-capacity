@@ -12,6 +12,8 @@ The construction is existential. The first encoder may use hidden input choices 
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
+The [additional Lean proofs](lean/field/README.md) cover the field lemma, mixture identities, graph rank computations and matching bound. A [two-page note](lean/field/paper/main.pdf) explains the formalization.
+
 ## Provenance
 
 OpenAI Codex developed the argument and wrote the manuscript under Mack Grenfell’s direction. A separate AI review identified a repeated-question issue in the initial proof of Lemma 11. The revised proof uses the reduction in Section 2.1 of the earlier two-sided construction. The manuscript has received AI checks. No human mathematical verification or peer review is claimed. Corrections and references to prior work are welcome in [Issues](https://github.com/macklpgr/two-user-capacity/issues).
