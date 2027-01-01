@@ -16,11 +16,15 @@ The construction is existential. An [earlier two-sided example](https://github.c
 
 The appendix gives an alternative proof of Lemma 11. [Fu et al.](https://arxiv.org/pdf/2612.47621v1#page=49) prove that a single sufficiently large repetition count works for every input. This gives a computable reduction without an explicit repetition threshold. The main proof uses the tailored-game and subgroup-test theorems.
 
-Run `python3 check/checks.py` for finite tests of the mixture identities, graph ranks, erasure masks, cyclic alphabets and repeated-question parity rows. Run `cd lean && lean FiniteSteps.lean` with Lean 4.37.1 for the parity calculation in Lemma 11, the slot commutator in Section 6.1 and the finite digit estimates in Section 8.3. The entropy argument, game reductions, coding theorem and limit arguments are written proofs.
+Run `python3 check/checks.py` for finite tests of the mixture identities, graph ranks, erasure masks, cyclic alphabets and repeated-question parity rows. Run `cd lean && lean FiniteSteps.lean` with Lean 4.37.1 for the parity calculation in Lemma 11, the slot commutator in Section 6.1 and the finite digit estimates in Section 8.3. The entropy converse and the game reductions remain written proofs.
 
 Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 The [additional Lean proofs](lean/field/README.md) cover the field lemma, mixture identities, graph rank computations and matching bound. A [two-page note](lean/field/paper/main.pdf) explains the formalization.
+
+## Additional Lean checks
+
+Lean proves the zero-error full-rate construction given the approximating assignments. It also gives an executable nondecreasing sequence of rational lower bounds converging to zero-error sum capacity for every finite deterministic Z-channel with nonempty inputs. The matching sum upper bound uses the finite converse as a hypothesis. The entropy proof, machine reduction and degree classification remain outside Lean. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
 
 ## Provenance
 
